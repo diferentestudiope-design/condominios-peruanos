@@ -145,16 +145,14 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 .hero-photo {
   position: absolute;
-  inset: 0 0 0 28%;
-  z-index: -1;
-  background: url("../assets/img/areas-verdes.webp") center center / cover no-repeat;
-}
-.hero-photo::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #faf6f0 0%, #faf6f0f2 12%, #faf6f0b8 30%, #faf6f036 50%, transparent 70%);
+  z-index: -1;
+  background: url("../assets/img/areas-verdes.webp") center 35% / cover no-repeat;
 }
+.home-hero-content h1,
+.home-hero-content p,
+.home-hero-content .search-field label,
+.home-hero-content .search-field select { color: #141414; }
 .home-hero-content { padding-block: clamp(52px, 6vw, 96px) 54px; }
 .home-hero h1 { font-size: clamp(2.8rem, 5.4vw, 5.2rem); line-height: 1.02; max-width: 650px; margin-bottom: 18px; }
 .hero-description { max-width: 460px; font-size: clamp(1rem, 1.35vw, 1.2rem); color: #141414dd; line-height: 1.55; }
@@ -232,16 +230,13 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 
 @media (max-width: 900px) {
   .home-hero-content { padding-block: 48px 40px; }
-  .hero-photo { left: 20%; }
   .benefit { padding-inline: 10px; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
   .brand img { width: 138px; }
-  .home-hero { display: flex; flex-direction: column; }
-  .hero-photo { position: relative; inset: auto; order: 2; height: 210px; z-index: 0; background-position: center; }
-  .hero-photo::after { background: linear-gradient(180deg, #faf6f0 0%, transparent 24%); }
-  .home-hero-content { padding-block: 34px 0; }
+  .hero-photo { background-position: 65% center; }
+  .home-hero-content { padding-block: 34px; }
   .home-hero h1 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
   .property-search { flex-wrap: wrap; border-radius: 16px; margin-top: 16px; }
   .search-field { padding: 4px; gap: 5px; flex: 1 1 42%; }
@@ -502,4 +497,10 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 @media (max-width: 570px) {
   .brand-footer-inner { padding-bottom: 60px; }
+}
+
+/* Mantener legible el texto negro sobre la fotografía. */
+.home-hero-content > h1,
+.home-hero-content > p {
+  text-shadow: 0 1px 3px #ffffffb3;
 }
