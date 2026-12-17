@@ -6,7 +6,8 @@
   <meta name="description" content="Conoce la sección Live de Condominios Peruanos.">
   <title>Live | Condominios Peruanos</title>
   <link rel="stylesheet" href="css/styles.css?v=20261217-19">
-  <script src="js/main.js?v=20261217-17" defer></script>
+  <script src="js/main.js?v=20261217-20" defer></script>
+  <link rel="stylesheet" href="css/pages.css?v=20261217-1">
 </head>
 <body id="top">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -25,19 +26,25 @@
       </nav>
     </div>
   </header>
-  <main id="contenido">
-    <section class="section tinted live-page">
+  <main id="contenido" class="inner-page">
+    <section class="page-hero live-hero-section">
       <div class="container">
-        <p class="eyebrow"><span class="live-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></span> Condominios Peruanos</p>
-        <h1>Live</h1>
-        <p class="lead">Un espacio para seguir las transmisiones y novedades de nuestros proyectos de playa y campo.</p>
-        <div class="card live-panel">
-          <h2>Transmisiones</h2>
-          <p>Pronto compartiremos aquí los enlaces y horarios de nuestras próximas transmisiones.</p>
-          <div class="actions">
-            <a class="button" href="terrenos.html">Explorar terrenos</a>
-            <a class="button secondary" href="contactanos.html">Contáctanos</a>
+        <nav class="page-crumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Live</span></nav>
+        <div class="live-hero">
+          <div class="live-hero-copy"><p class="eyebrow">Conexión en directo</p><h1>Live</h1><p>Un espacio para seguir las novedades y transmisiones de nuestros proyectos de playa y campo.</p>
+            <div class="page-actions"><a class="button secondary" href="#transmisiones">Ver transmisiones <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
           </div>
+          <span class="live-hero-symbol" aria-hidden="true"><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8"/><circle cx="12" cy="12" r="2"/></svg></span>
+        </div>
+      </div>
+    </section>
+    <section class="page-section" id="transmisiones">
+      <div class="container">
+        <div class="page-section-heading"><p class="eyebrow">Agenda</p><h2>Transmisiones</h2></div>
+        <div class="live-agenda">
+          <span class="page-icon-box"><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
+          <div><h3>Próximas transmisiones</h3><p>Pronto compartiremos aquí los enlaces y horarios.</p></div>
+          <a class="button secondary" href="contactanos.html">Contáctanos <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>

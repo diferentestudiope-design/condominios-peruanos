@@ -51,6 +51,10 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 const projectCards = document.querySelectorAll('.project[data-type]');
 if (projectCards.length) {
   const type = new URLSearchParams(window.location.search).get('tipo');
+  document.querySelectorAll('.page-project-filter a').forEach(link => {
+    const selected = new URL(link.href).searchParams.get('tipo');
+    if (selected === type || (!selected && !type)) link.setAttribute('aria-current', 'page');
+  });
   if (type === 'playa' || type === 'campo') {
     projectCards.forEach(card => { card.hidden = card.dataset.type !== type; });
     document.querySelectorAll('.coming-soon').forEach(card => { card.hidden = true; });

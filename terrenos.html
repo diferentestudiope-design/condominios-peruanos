@@ -6,7 +6,8 @@
   <meta name="description" content="Conoce Nuestros terrenos de Condominios Peruanos, en Puerto Malabrigo, La Libertad.">
   <title>Nuestros terrenos | Condominios Peruanos</title>
   <link rel="stylesheet" href="css/styles.css?v=20261217-19">
-  <script src="js/main.js?v=20261217-17" defer></script>
+  <script src="js/main.js?v=20261217-20" defer></script>
+  <link rel="stylesheet" href="css/pages.css?v=20261217-1">
 </head>
 <body id="top">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -25,38 +26,36 @@
       </nav>
     </div>
   </header>
-  <main id="contenido">
-    <section class="section" id="terrenos">
+  <main id="contenido" class="inner-page">
+    <section class="page-hero page-hero-paper" id="terrenos">
       <div class="container">
-        <div class="section-heading">
-          <h1>Nuestros terrenos</h1>
-          <p>Descubre nuestros proyectos de playa y campo en Puerto Malabrigo. Consulta la disponibilidad y las características de cada lote.</p>
+        <nav class="page-crumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Terrenos</span></nav>
+        <div class="page-section-heading"><p class="eyebrow">Proyectos de playa y campo</p><h1>Nuestros terrenos</h1><p>Explora los proyectos de Condominios Peruanos en Puerto Malabrigo, La Libertad.</p></div>
+        <div class="page-project-filter" aria-label="Filtrar proyectos">
+          <a href="terrenos.html">Todos</a><a href="terrenos.html?tipo=playa">Playa</a><a href="terrenos.html?tipo=campo">Campo</a>
         </div>
         <p id="filter-status" class="filter-status" hidden></p>
-        <div class="grid three">
-          <article class="card project" id="la-joya" data-type="playa">
-            <div class="project-logo"><img src="assets/img/logo-la-joya.png" alt="Logotipo de La Joya de Malabrigo" loading="lazy"></div>
-            <div class="card-body">
-              <h3><a href="la-joya.html">La Joya de Malabrigo</a></h3>
-              <dl><dt>Ubicación</dt><dd>Puerto Malabrigo, La Libertad</dd><dt>Tipo</dt><dd>Lotes de playa a un paso del mar</dd><dt>Disponibilidad</dt><dd>Consultar</dd></dl>
-              <a class="button secondary" href="la-joya.html">Ver proyecto</a>
+        <div class="page-project-grid">
+          <article class="card project page-project-card" id="la-joya" data-type="playa">
+            <div class="page-project-photo"><img src="assets/img/vista-playa.webp" alt="Vista referencial del litoral" width="473" height="453"><span>Playa</span></div>
+            <div class="card-body"><img class="page-project-logo" src="assets/img/logo-la-joya.png" alt="La Joya de Malabrigo" loading="lazy">
+              <h2>La Joya de Malabrigo</h2><p class="page-location"><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Puerto Malabrigo, La Libertad</p>
+              <p>Lotes de playa a un paso del mar.</p><a class="button" href="la-joya.html">Ver proyecto <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="card project" id="oasis" data-type="campo">
-            <div class="project-logo"><img src="assets/img/logo-oasis.png" alt="Logotipo de Oasis" loading="lazy"></div>
-            <div class="card-body">
-              <h3><a href="oasis.html">Oasis</a></h3>
-              <dl><dt>Ubicación</dt><dd>Puerto Malabrigo, La Libertad</dd><dt>Tipo</dt><dd>Lotes de campo cerca al mar</dd><dt>Disponibilidad</dt><dd>Consultar</dd></dl>
-              <a class="button secondary" href="oasis.html">Ver proyecto</a>
+          <article class="card project page-project-card" id="oasis" data-type="campo">
+            <div class="page-project-photo"><img src="assets/img/areas-verdes.webp" alt="Áreas verdes referenciales" width="960" height="503"><span>Campo</span></div>
+            <div class="card-body"><img class="page-project-logo" src="assets/img/logo-oasis.png" alt="Oasis" loading="lazy">
+              <h2>Oasis</h2><p class="page-location"><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Puerto Malabrigo, La Libertad</p>
+              <p>Lotes de campo cerca al mar.</p><a class="button" href="oasis.html">Ver proyecto <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="card project coming-soon" id="proximamente">
-            <div class="coming-soon-art" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h8"/></svg>
-            </div>
-            <div class="card-body"><h3>Próximo lanzamiento</h3><p>Muy pronto compartiremos los detalles de nuestro nuevo proyecto.</p></div>
+          <article class="card project page-project-card coming-soon" id="proximamente">
+            <div class="page-project-photo page-coming-photo"><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></div>
+            <div class="card-body"><h2>Próximo lanzamiento</h2><p>Muy pronto compartiremos los detalles de nuestro nuevo proyecto.</p><a class="button secondary" href="live.html">Ir a Live <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
           </article>
         </div>
+        <p class="image-note">Fotografías referenciales del manual de marca.</p>
       </div>
     </section>
   </main>
