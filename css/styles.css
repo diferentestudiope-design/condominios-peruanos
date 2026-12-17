@@ -338,3 +338,116 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 .coming-soon-art svg { width: 44px; height: 44px; }
 .feature-card .coming-soon-art { aspect-ratio: 1.8; }
+
+/* Pie de página */
+.brand-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(100% - clamp(22px, 2.68vw, 60px));
+  margin: 24px auto 12px;
+  border-radius: 21px;
+  background: #24171a;
+  color: #fffaf5;
+}
+.brand-footer::before,
+.brand-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.brand-footer::before {
+  z-index: -2;
+  background: url("../assets/img/areas-verdes.webp") center 48% / cover no-repeat;
+  filter: grayscale(1);
+}
+.brand-footer::after {
+  z-index: -1;
+  background: linear-gradient(180deg, #211719f5 0%, #27171bea 39%, #6b0f1ae8 73%, #a91824f5 100%);
+}
+.brand-footer-inner {
+  width: min(84%, 1320px);
+  margin-inline: auto;
+  padding-block: clamp(58px, 6.3vw, 110px) clamp(26px, 3vw, 50px);
+}
+.brand-footer-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(22px, 2.5vw, 44px);
+}
+.brand-footer-lead h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+.brand-footer-lead p {
+  max-width: 40ch;
+  margin: 16px 0 20px;
+  color: #fffaf5;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+}
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid #fffaf5;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.footer-contact-link:hover { background: #fffaf5; color: var(--wine); }
+.brand-footer-column {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 13px;
+  font-size: clamp(.92rem, 1.2vw, 1.05rem);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.brand-footer-column h3 {
+  margin: 0 0 10px;
+  font-size: .88em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.brand-footer-column a:hover,
+.brand-footer-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand-footer-logo {
+  display: block;
+  width: min(100%, 360px);
+  margin: clamp(40px, 5vw, 80px) auto 0;
+}
+.brand-footer-logo img { width: 100%; height: auto; }
+.brand-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  width: min(100%, 980px);
+  min-height: 46px;
+  margin: 28px auto 0;
+  padding: 12px clamp(20px, 2.8vw, 36px);
+  border-radius: 999px;
+  background: #fffaf5;
+  color: #29171a;
+  font-size: .82rem;
+}
+.brand-footer-meta small { font-size: inherit; }
+.brand-footer :focus-visible { outline-color: #fffaf5; }
+.brand-footer-meta a:focus-visible { outline-color: var(--wine); }
+
+@media (max-width: 979px) {
+  .brand-footer-inner { width: min(calc(100% - 44px), 750px); }
+  .brand-footer-content { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
+  .brand-footer-lead { grid-column: 1 / -1; }
+}
+@media (max-width: 570px) {
+  .brand-footer-inner { width: calc(100% - 36px); }
+  .brand-footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-footer-logo { width: min(82%, 315px); }
+  .brand-footer-meta { flex-direction: column; text-align: center; border-radius: 18px; }
+}
