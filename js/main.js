@@ -208,41 +208,78 @@ if (communityCarousel) {
   track.addEventListener('scroll', updateStoryDots, { passive: true });
 }
 
-// Elevar la portada y revelar los terrenos destacados.
+// La portada de Inicio permanece cerrada hasta abrir la cortina.
 const curtainTrigger = document.querySelector('.hero-curtain-trigger');
 if (curtainTrigger) {
+  const target = document.querySelector(curtainTrigger.getAttribute('href'));
+  const root = document.documentElement;
+  const hero = curtainTrigger.closest('.home-hero');
+  const lockedElements = [
+    ...Array.from(document.querySelector('main').children).filter(element => element !== hero),
+    hero.querySelector('.home-hero-content'),
+    document.querySelector('.brand-footer')
+  ].filter(Boolean);
+  let locked = false;
+
+  function lockCurtain() {
+    locked = true;
+    root.classList.add('curtain-locked');
+    lockedElements.forEach(element => { element.inert = true; });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function unlockCurtain() {
+    locked = false;
+    root.classList.remove('curtain-locked');
+    lockedElements.forEach(element => { element.inert = false; });
+  }
+
+  // Los enlaces directos a una sección mantienen su destino.
+  if (!location.hash || location.hash === '#inicio') lockCurtain();
+  window.addEventListener('popstate', () => {
+    if (!location.hash || location.hash === '#inicio') lockCurtain();
+    else if (locked) unlockCurtain();
+  });
+
   curtainTrigger.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.querySelector(curtainTrigger.getAttribute('href'));
-    if (!target) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !curtainTrigger.animate) return;
-    const rect = curtainTrigger.getBoundingClientRect();
-    const headerBottom = document.querySelector('.header')?.getBoundingClientRect().bottom || 0;
-    const top = Math.max(rect.top, headerBottom, 0);
-    const bottom = Math.min(rect.bottom, window.innerHeight);
-    if (bottom <= top) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !target) return;
     event.preventDefault();
-    const overlay = document.createElement('div');
-    overlay.className = 'hero-curtain-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.inert = true;
-    Object.assign(overlay.style, {
-      top: top + 'px', left: rect.left + 'px',
-      width: rect.width + 'px', height: (bottom - top) + 'px'
-    });
-    const copy = curtainTrigger.cloneNode(true);
-    copy.removeAttribute('href');
-    Object.assign(copy.style, { top: (rect.top - top) + 'px', width: rect.width + 'px', height: rect.height + 'px' });
-    overlay.appendChild(copy);
-    document.body.appendChild(overlay);
-    if (location.hash !== curtainTrigger.hash) history.pushState(null, '', curtainTrigger.hash);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let overlay;
+    if (!reduced && typeof Element.prototype.animate === 'function') {
+      const rect = curtainTrigger.getBoundingClientRect();
+      const headerBottom = document.querySelector('.header')?.getBoundingClientRect().bottom || 0;
+      overlay = document.createElement('div');
+      overlay.className = 'hero-curtain-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.inert = true;
+      Object.assign(overlay.style, { top: Math.max(0, headerBottom) + 'px', left: '0', right: '0', bottom: '0' });
+      const copy = curtainTrigger.cloneNode(true);
+      copy.removeAttribute('href');
+      Object.assign(copy.style, { top: (rect.top - Math.max(0, headerBottom)) + 'px', left: rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px' });
+      overlay.appendChild(copy);
+      const intro = hero.querySelector('.curtain-intro');
+      if (intro && locked) {
+        const introRect = intro.getBoundingClientRect();
+        const introCopy = intro.cloneNode(true);
+        Object.assign(introCopy.style, {
+          display: 'block', position: 'absolute', margin: '0',
+          top: (introRect.top - Math.max(0, headerBottom)) + 'px',
+          left: introRect.left + 'px', width: introRect.width + 'px'
+        });
+        overlay.appendChild(introCopy);
+      }
+      document.body.appendChild(overlay);
+    }
+    unlockCurtain();
+    if (location.hash !== curtainTrigger.hash) history.pushState({ curtainOpened: true }, '', curtainTrigger.hash);
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    const animation = overlay.animate(
-      [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
-      { duration: 750, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' }
-    );
-    animation.finished.catch(() => {}).finally(() => overlay.remove());
+    if (overlay) {
+      const animation = overlay.animate(
+        [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
+        { duration: 800, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' }
+      );
+      animation.finished.catch(() => {}).finally(() => overlay.remove());
+    }
   });
 }
