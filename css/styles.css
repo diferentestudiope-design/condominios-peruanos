@@ -274,3 +274,11 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 @media (max-width: 620px) {
   .project-detail-info { flex-direction: column; align-items: start; }
 }
+
+/* Foco visible del selector sin marco. */
+.search-field select:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: #555;
+  text-underline-offset: 4px;
+}
