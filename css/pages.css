@@ -54,7 +54,7 @@
 .page-icon-box {
   display: inline-grid; place-items: center; flex: none;
   width: 48px; height: 48px; border-radius: 12px;
-  background: #e3061310; color: var(--primary);
+  background: #6b0f1a12; color: var(--primary);
 }
 .page-icon-box .page-icon { width: 25px; height: 25px; }
 .team-mark, .referral-symbol {

@@ -1,7 +1,8 @@
-/* ESTILOS BASE: modificar variables para aplicar la marca posteriormente. */
+/* Paleta oficial de Condominios Peruanos */
 :root {
-  --primary: #e30613;
-  --primary-hover: #6b0f1a;
+  --brand-red: #e30613;
+  --primary: #6b0f1a;
+  --primary-hover: #141414;
   --text: #141414;
   --muted: #141414bd;
   --background: #ffffff;
@@ -27,7 +28,7 @@ h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 20px; }
 h2 { font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-bottom: 16px; }
 h3 { font-size: 1.15rem; margin-bottom: 8px; }
 p { color: var(--muted); margin-bottom: 20px; }
-:focus-visible { outline: 3px solid #e30613; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 4px; }
 .skip-link { position: absolute; left: 1rem; top: -100px; background: white; padding: 10px; z-index: 20; }
 .skip-link:focus { top: 8px; }
 .container { width: min(calc(100% - 40px), var(--content)); margin-inline: auto; }
@@ -185,7 +186,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .benefit { text-align: center; padding: 0 20px; }
 .benefit + .benefit { border-left: 1px solid #14141426; }
-.benefit-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #e3061310; color: var(--primary); margin-bottom: 10px; }
+.benefit-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #6b0f1a12; color: var(--primary); margin-bottom: 10px; }
 .benefit-icon .icon { width: 25px; height: 25px; }
 .benefit h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 6px; }
 .benefit p { font-size: .88rem; line-height: 1.45; max-width: 220px; margin: 0 auto; }
@@ -301,7 +302,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   margin: -8px 0 14px;
 }
 
-.live-indicator { display: inline-flex; align-items: center; color: var(--primary); vertical-align: middle; }
+.live-indicator { display: inline-flex; align-items: center; color: var(--brand-red); vertical-align: middle; }
 .live-indicator svg { width: 21px; height: 21px; }
 .live-indicator circle { animation: live-pulse 1.8s ease-in-out infinite; transform-origin: 12px 12px; }
 @keyframes live-pulse {
@@ -509,3 +510,17 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   background: var(--text);
   object-fit: contain;
 }
+
+/* El rojo identifica acentos puntuales de la marca. */
+.navigation a[aria-current="page"]:not(.button) {
+  color: var(--text);
+  text-decoration-color: var(--brand-red);
+  text-decoration-thickness: 2px;
+}
+.benefits { background: var(--text); color: var(--surface); }
+.benefits .benefit p { color: var(--surface); }
+.benefits .benefit + .benefit { border-color: #faf6f040; }
+.benefits .benefit-icon { color: var(--surface); background: var(--wine); }
+.benefits .benefit-icon .icon { color: var(--surface); }
+.feature-tag, .back-to-top { background: var(--wine); }
+.feature-tag { border-left: 3px solid var(--brand-red); }

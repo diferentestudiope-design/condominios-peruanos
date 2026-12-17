@@ -78,10 +78,10 @@
 .studio-experience { background: var(--surface); }
 .studio-screen { display: grid; grid-template-columns: 1.15fr .85fr; position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; background: var(--text); color: white; padding: clamp(28px, 5vw, 76px); align-items: center; min-height: 350px; }
 .studio-copy h1 { font-size: clamp(4rem, 9vw, 8rem); letter-spacing: -.065em; line-height: .9; margin-bottom: 18px; }
-.studio-copy .eyebrow { color: #ff8590; }
+.studio-copy .eyebrow { color: #faf6f0; }
 .studio-copy .button { background: var(--surface); color: var(--wine); border-color: var(--surface); }
 .studio-signal { display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 300px); justify-self: center; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 23px, #e3061360 24px 25px); }
-.studio-signal > div { width: 38%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: white; }
+.studio-signal > div { width: 38%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--wine); color: white; }
 .studio-signal .page-icon { width: 55%; height: 55%; }
 .studio-label { grid-column: 1 / -1; margin-top: 20px; font-size: .75rem; text-transform: uppercase; letter-spacing: .13em; color: #ffffffb8; }
 .studio-label i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); margin-right: 5px; }
@@ -157,3 +157,35 @@
 @media (max-width: 650px) {
   .referral-emblem { width: min(75%, 250px); margin: 10px auto; }
 }
+
+/* Superficies oscuras y claras según la proporción del manual */
+.story-hero, .catalog-experience, .studio-experience, .contact-experience {
+  background: var(--text);
+  color: var(--surface);
+}
+.story-hero .page-crumb, .catalog-experience .page-crumb,
+.studio-experience .page-crumb, .contact-experience .page-crumb,
+.story-hero .page-crumb [aria-current], .catalog-experience .page-crumb [aria-current],
+.studio-experience .page-crumb [aria-current], .contact-experience .page-crumb [aria-current],
+.story-hero .eyebrow, .catalog-experience .eyebrow, .studio-experience .eyebrow,
+.contact-experience .eyebrow { color: var(--surface); }
+.story-hero .story-title > p:not(.eyebrow), .catalog-heading > p { color: var(--surface); }
+.story-hero .story-jump { color: var(--surface); border-color: var(--brand-red); }
+.catalog-card, .contact-sheet { color: var(--text); }
+.catalog-experience .catalog-next { border-color: #faf6f080; }
+.catalog-experience .catalog-next p, .catalog-experience .image-note { color: var(--surface); }
+.catalog-next .page-icon-box { background: var(--wine); color: var(--surface); }
+.catalog-experience .page-project-filter a { color: var(--text); }
+.catalog-experience .page-project-filter a[aria-current="page"] { color: white; }
+.studio-experience .studio-screen { border: 1px solid #faf6f040; }
+.studio-signal > div, .studio-label i { background: var(--brand-red); }
+.contact-sheet .eyebrow { color: var(--wine); }
+.team-experience { background: var(--text); }
+.referral-experience { background: var(--wine); color: var(--surface); }
+.referral-experience .page-crumb, .referral-experience .page-crumb [aria-current], .referral-experience .eyebrow,
+.referral-experience-layout > div > p:not(.eyebrow) { color: var(--surface); }
+.referral-experience .button { background: var(--surface); color: var(--wine); border-color: var(--surface); }
+.referral-emblem { background: var(--surface); color: var(--wine); border-color: var(--surface); box-shadow: 12px 15px 0 #14141440; }
+.referral-emblem::before { border-color: #6b0f1a80; }
+.referral-emblem > div { background: var(--wine); color: var(--surface); }
+.referral-emblem > span { background: var(--brand-red); }
