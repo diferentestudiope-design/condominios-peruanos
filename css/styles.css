@@ -1,14 +1,13 @@
 /* Paleta oficial de Condominios Peruanos */
 :root {
   --brand-red: #e30613;
-  --primary: #6b0f1a;
+  --primary: #e30613;
   --primary-hover: #141414;
   --text: #141414;
   --muted: #141414bd;
   --background: #ffffff;
-  --surface: #faf6f0;
+  --surface: #ffffff;
   --border: #14141424;
-  --wine: #6b0f1a;
   --radius: 14px;
   --content: 1240px;
   --header-height: 76px;
@@ -55,7 +54,7 @@ p { color: var(--muted); margin-bottom: 20px; }
 .eyebrow { text-transform: uppercase; color: var(--primary); font-size: .78rem; letter-spacing: .14em; font-weight: 700; margin-bottom: 12px; }
 .lead { font-size: 1.1rem; max-width: 42rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.placeholder { display: grid; place-items: center; text-align: center; padding: 20px; background: #faf6f0; color: #141414bd; border: 1px dashed #14141440; border-radius: var(--radius); font-size: .9rem; }
+.placeholder { display: grid; place-items: center; text-align: center; padding: 20px; background: #ffffff; color: #141414bd; border: 1px dashed #14141440; border-radius: var(--radius); font-size: .9rem; }
 .hero-image { min-height: 350px; aspect-ratio: 5 / 4; }
 .about-image, .referral-image { min-height: 290px; aspect-ratio: 4 / 3; }
 .section-heading { margin-bottom: 28px; max-width: 760px; }
@@ -141,7 +140,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .home-hero {
   position: relative;
   overflow: hidden;
-  background: #faf6f0;
+  background: #ffffff;
   isolation: isolate;
 }
 .hero-photo {
@@ -186,7 +185,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .benefit { text-align: center; padding: 0 20px; }
 .benefit + .benefit { border-left: 1px solid #14141426; }
-.benefit-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #6b0f1a12; color: var(--primary); margin-bottom: 10px; }
+.benefit-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #14141412; color: var(--primary); margin-bottom: 10px; }
 .benefit-icon .icon { width: 25px; height: 25px; }
 .benefit h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 6px; }
 .benefit p { font-size: .88rem; line-height: 1.45; max-width: 220px; margin: 0 auto; }
@@ -195,7 +194,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .section-top h2, .section-top .eyebrow { margin-bottom: 0; }
 .section-top .eyebrow { margin-bottom: 7px; }
 .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 700; }
-.text-link:hover { color: var(--wine); }
+.text-link:hover { color: var(--brand-red); }
 .feature-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: white; box-shadow: 0 4px 14px #1414140a; }
 .feature-image { position: relative; display: block; overflow: hidden; aspect-ratio: 1.8; background: var(--surface); }
 .feature-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
@@ -222,13 +221,13 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   border-radius: var(--radius); padding: clamp(26px, 4vw, 48px);
   color: white;
-  background: linear-gradient(90deg, #6b0f1af5, #6b0f1adb 55%, #6b0f1a55), url("../assets/img/areas-verdes.webp") center 45% / cover;
+  background: linear-gradient(90deg, #141414f5, #141414db 55%, #14141455), url("../assets/img/areas-verdes.webp") center 45% / cover;
 }
-.cta-panel .eyebrow { color: #faf6f0; }
+.cta-panel .eyebrow { color: #ffffff; }
 .cta-panel h2 { margin: 0; }
-.cta-panel .button { background: white; color: var(--wine); border-color: white; gap: 8px; }
+.cta-panel .button { background: white; color: var(--brand-red); border-color: white; gap: 8px; }
 .cta-panel .button:hover { background: var(--surface); }
-.footer { background: #faf6f0; padding: 36px 0 16px; }
+.footer { background: #ffffff; padding: 36px 0 16px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 24px; }
 .footer-grid h2 { font-size: 1rem; margin: 0 0 10px; letter-spacing: 0; }
 .footer-grid a:not(.brand) { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 5px; }
@@ -298,7 +297,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   font-weight: 600;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   line-height: 1.1;
-  color: var(--wine);
+  color: var(--brand-red);
   margin: -8px 0 14px;
 }
 
@@ -338,7 +337,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   margin: 24px auto 12px;
   border-radius: 21px;
   background: #141414;
-  color: #faf6f0;
+  color: #ffffff;
 }
 .brand-footer::before,
 .brand-footer::after {
@@ -354,7 +353,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 .brand-footer::after {
   z-index: -1;
-  background: linear-gradient(180deg, #141414f5 0%, #141414e8 39%, #6b0f1add 73%, #6b0f1af5 100%);
+  background: linear-gradient(180deg, #141414f5 0%, #141414e8 39%, #141414dd 73%, #141414f5 100%);
 }
 .brand-footer-inner {
   width: min(84%, 1320px);
@@ -375,7 +374,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .brand-footer-lead p {
   max-width: 40ch;
   margin: 16px 0 20px;
-  color: #faf6f0;
+  color: #ffffff;
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.4;
 }
@@ -416,13 +415,13 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   margin: 28px auto 0;
   padding: 12px clamp(20px, 2.8vw, 36px);
   border-radius: 999px;
-  background: #faf6f0;
+  background: #ffffff;
   color: #141414;
   font-size: .82rem;
 }
 .brand-footer-meta small { font-size: inherit; }
-.brand-footer :focus-visible { outline-color: #faf6f0; }
-.brand-footer-meta a:focus-visible { outline-color: var(--wine); }
+.brand-footer :focus-visible { outline-color: #ffffff; }
+.brand-footer-meta a:focus-visible { outline-color: var(--brand-red); }
 
 @media (max-width: 979px) {
   .brand-footer-inner { width: min(calc(100% - 44px), 750px); }
@@ -443,12 +442,12 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid #faf6f0;
+  border: 1px solid #ffffff;
   border-radius: 8px;
-  color: #faf6f0;
+  color: #ffffff;
 }
 .brand-footer-social svg { width: 22px; height: 22px; }
-.brand-footer-social a:hover { background: var(--wine); }
+.brand-footer-social a:hover { background: var(--brand-red); }
 .brand-footer-social .social-pending { opacity: .65; }
 .brand-footer-meta { flex-wrap: wrap; }
 .brand-footer-meta .footer-credit { display: inline-flex; align-items: center; gap: 6px; }
@@ -519,8 +518,8 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 .benefits { background: var(--background); color: var(--text); }
 .benefits .benefit p { color: var(--muted); }
-.benefits .benefit-icon { color: var(--wine); background: var(--surface); }
-.feature-tag, .back-to-top { background: var(--wine); }
+.benefits .benefit-icon { color: var(--brand-red); background: var(--surface); }
+.feature-tag, .back-to-top { background: var(--brand-red); }
 .feature-tag { border-left: 3px solid var(--brand-red); }
 .home-hero, .home-about { background: var(--background); }
 .hero-copy { background: var(--background); }
@@ -550,3 +549,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .stats-ready:not(.stats-revealed) strong::before { transform: none; }
 }
 .stats strong .count-value, .story-numbers strong .count-value { font-size: inherit; color: inherit; }
+.feature-tag, .back-to-top { background: var(--brand-red); }
+.benefits .benefit-icon { color: var(--brand-red); background: #1414140a; }
+.cta-panel { background: linear-gradient(90deg, #141414f5, #141414db 55%, #14141455), url("../assets/img/areas-verdes.webp") center 45% / cover; }
+.brand-footer::after { background: linear-gradient(180deg, #141414f5 0%, #141414e8 39%, #141414ed 73%, #141414f5 100%); }

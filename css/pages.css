@@ -54,13 +54,13 @@
 .page-icon-box {
   display: inline-grid; place-items: center; flex: none;
   width: 48px; height: 48px; border-radius: 12px;
-  background: #6b0f1a12; color: var(--primary);
+  background: #14141412; color: var(--primary);
 }
 .page-icon-box .page-icon { width: 25px; height: 25px; }
 .team-mark, .referral-symbol {
   position: relative; display: grid; place-items: center; overflow: hidden;
   min-height: clamp(230px, 28vw, 390px); border-radius: var(--radius);
-  background: var(--wine); color: var(--background); isolation: isolate;
+  background: var(--brand-red); color: var(--background); isolation: isolate;
 }
 .team-mark::before, .team-mark::after, .referral-symbol::before, .referral-symbol::after {
   content: ""; position: absolute; z-index: -1; border: 1px solid #ffffff2b;
@@ -99,13 +99,13 @@
 }
 .live-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #141414f5, #6b0f1ae6 55%, #14141466),
+  background: linear-gradient(90deg, #141414f5, #141414e6 55%, #14141466),
     url("../assets/img/areas-verdes.webp") center / cover;
 }
 .live-hero-copy { max-width: 580px; }
 .live-hero-copy .eyebrow { color: var(--surface); }
 .live-hero-copy > p:not(.eyebrow) { color: var(--surface); }
-.live-hero .button { background: var(--surface); color: var(--wine); border-color: var(--surface); }
+.live-hero .button { background: var(--surface); color: var(--brand-red); border-color: var(--surface); }
 .live-hero-symbol {
   display: grid; place-items: center; margin-left: auto; color: var(--surface);
   width: clamp(70px, 13vw, 170px); aspect-ratio: 1; border: 1px solid #ffffff88; border-radius: 50%;
