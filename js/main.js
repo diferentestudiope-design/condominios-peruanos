@@ -74,3 +74,39 @@ if (backToTop) {
   window.addEventListener('pageshow', updateBackToTop);
   updateBackToTop();
 }
+
+// Reproducir el video mientras está visible y pausarlo al salir de pantalla.
+const homeVideo = document.querySelector('.home-video');
+if (homeVideo && 'IntersectionObserver' in window) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let videoInView = false;
+  let pausedByViewer = false;
+  let automaticPause = false;
+  homeVideo.muted = true;
+
+  function syncVideoPlayback() {
+    if (videoInView && !document.hidden && !reducedMotion.matches && !pausedByViewer) {
+      if (homeVideo.paused && !homeVideo.ended) homeVideo.play().catch(() => {});
+    } else if (!homeVideo.paused) {
+      automaticPause = true;
+      homeVideo.pause();
+    }
+  }
+
+  homeVideo.addEventListener('pause', () => {
+    if (automaticPause) {
+      automaticPause = false;
+    } else if (videoInView && !document.hidden && !homeVideo.ended) {
+      pausedByViewer = true;
+    }
+  });
+  homeVideo.addEventListener('play', () => { pausedByViewer = false; });
+
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    videoInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+    syncVideoPlayback();
+  }, { threshold: [0, 0.5] });
+  videoObserver.observe(homeVideo);
+  document.addEventListener('visibilitychange', syncVideoPlayback);
+  reducedMotion.addEventListener('change', syncVideoPlayback);
+}
