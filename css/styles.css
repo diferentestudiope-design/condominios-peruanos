@@ -515,24 +515,3 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   background: var(--text);
   object-fit: contain;
 }
-
-.home-video-wrap { position: relative; min-width: 0; }
-.video-sound-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--primary);
-  color: white;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.video-sound-button:hover { background: var(--primary-hover); }
-.video-sound-button svg { width: 20px; height: 20px; }

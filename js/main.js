@@ -75,35 +75,34 @@ if (backToTop) {
   updateBackToTop();
 }
 
-// Intentar reproducción con sonido al entrar en pantalla.
+// Reproducir al entrar en pantalla y pausar al salir.
 const homeVideo = document.querySelector('.home-video');
-const soundButton = document.querySelector('.video-sound-button');
-if (homeVideo && soundButton && 'IntersectionObserver' in window) {
+if (homeVideo && 'IntersectionObserver' in window) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let videoInView = false;
   let pausedByViewer = false;
   let automaticPause = false;
   let playRequest = 0;
-  homeVideo.muted = false;
 
-  function playWithSound() {
+  async function playAutomatically() {
     const request = ++playRequest;
     homeVideo.muted = false;
-    homeVideo.play().then(() => {
-      if (request === playRequest) soundButton.hidden = true;
-    }).catch(error => {
-      if (request === playRequest && videoInView && error.name === 'NotAllowedError') {
-        soundButton.hidden = false;
+    try {
+      await homeVideo.play();
+    } catch (error) {
+      // Algunos navegadores solo permiten reproducción automática sin sonido.
+      if (error.name === 'NotAllowedError' && request === playRequest && videoInView && !document.hidden) {
+        homeVideo.muted = true;
+        homeVideo.play().catch(() => {});
       }
-    });
+    }
   }
 
   function syncVideoPlayback() {
     if (videoInView && !document.hidden && !reducedMotion.matches && !pausedByViewer) {
-      if (homeVideo.paused && !homeVideo.ended) playWithSound();
+      if (homeVideo.paused && !homeVideo.ended) playAutomatically();
     } else {
       ++playRequest;
-      soundButton.hidden = true;
       if (!homeVideo.paused) {
         automaticPause = true;
         homeVideo.pause();
@@ -111,10 +110,6 @@ if (homeVideo && soundButton && 'IntersectionObserver' in window) {
     }
   }
 
-  soundButton.addEventListener('click', () => {
-    pausedByViewer = false;
-    playWithSound();
-  });
   homeVideo.addEventListener('pause', () => {
     if (automaticPause) {
       automaticPause = false;
@@ -122,10 +117,7 @@ if (homeVideo && soundButton && 'IntersectionObserver' in window) {
       pausedByViewer = true;
     }
   });
-  homeVideo.addEventListener('play', () => {
-    pausedByViewer = false;
-    soundButton.hidden = true;
-  });
+  homeVideo.addEventListener('play', () => { pausedByViewer = false; });
 
   const videoObserver = new IntersectionObserver(([entry]) => {
     videoInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
