@@ -378,16 +378,10 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.4;
 }
-.footer-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 15px;
-  border: 1px solid #faf6f0;
-  border-radius: 8px;
-  font-weight: 650;
+.brand-footer-lead p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.footer-contact-link:hover { background: #faf6f0; color: var(--wine); }
 .brand-footer-column {
   display: grid;
   align-content: start;
@@ -441,18 +435,18 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .brand-footer-meta { flex-direction: column; text-align: center; border-radius: 18px; }
 }
 
-.brand-footer-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.brand-footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .brand-footer-social a,
 .brand-footer-social span {
   display: grid;
   place-items: center;
-  width: 41px;
-  height: 41px;
+  width: 46px;
+  height: 46px;
   border: 1px solid #faf6f0;
   border-radius: 8px;
   color: #faf6f0;
 }
-.brand-footer-social svg { width: 20px; height: 20px; }
+.brand-footer-social svg { width: 22px; height: 22px; }
 .brand-footer-social a:hover { background: var(--wine); }
 .brand-footer-social .social-pending { opacity: .65; }
 .brand-footer-meta { flex-wrap: wrap; }
