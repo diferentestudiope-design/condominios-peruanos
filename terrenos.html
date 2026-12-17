@@ -12,7 +12,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ir al inicio">Condominios Peruanos</a>
+      <a class="brand" href="index.html" aria-label="Ir al inicio"><img src="assets/img/logo-condominios.png" alt="Condominios Peruanos" width="155" height="44"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menú</button>
       <nav id="navigation" class="navigation" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
@@ -31,25 +31,26 @@
           <h1>Nuestros terrenos</h1>
           <p>Descubre nuestros proyectos de playa y campo en Puerto Malabrigo. Consulta la disponibilidad y las características de cada lote.</p>
         </div>
+        <p id="filter-status" class="filter-status" hidden></p>
         <div class="grid three">
-          <article class="card project">
-            <div class="placeholder project-image">Fotografía pendiente</div>
+          <article class="card project" id="la-joya" data-type="playa">
+            <div class="project-logo"><img src="assets/img/logo-la-joya.png" alt="Logotipo de La Joya de Malabrigo" loading="lazy"></div>
             <div class="card-body">
               <h3>La Joya de Malabrigo</h3>
               <dl><dt>Ubicación</dt><dd>Puerto Malabrigo, La Libertad</dd><dt>Tipo</dt><dd>Lotes de playa a un paso del mar</dd><dt>Disponibilidad</dt><dd>Consultar</dd></dl>
               <a class="button secondary" href="contactanos.html?interes=Informaci%C3%B3n+de+terrenos&amp;proyecto=La+Joya+de+Malabrigo">Consultar proyecto</a>
             </div>
           </article>
-          <article class="card project">
-            <div class="placeholder project-image">Fotografía pendiente</div>
+          <article class="card project" id="el-nuevo-oasis" data-type="campo">
+            <div class="project-logo"><img src="assets/img/logo-oasis.png" alt="Logotipo de El Nuevo Oasis" loading="lazy"></div>
             <div class="card-body">
               <h3>El Nuevo Oasis</h3>
               <dl><dt>Ubicación</dt><dd>Puerto Malabrigo, La Libertad</dd><dt>Tipo</dt><dd>Lotes de campo cerca al mar</dd><dt>Disponibilidad</dt><dd>Consultar</dd></dl>
               <a class="button secondary" href="contactanos.html?interes=Informaci%C3%B3n+de+terrenos&amp;proyecto=El+Nuevo+Oasis">Consultar proyecto</a>
             </div>
           </article>
-          <article class="card project">
-            <div class="placeholder project-image">Fotografía pendiente</div>
+          <article class="card project" id="las-palmeras" data-type="campo">
+            <div class="project-logo"><img src="assets/img/logo-palmeras.png" alt="Logotipo de Las Palmeras de Malabrigo" loading="lazy"></div>
             <div class="card-body">
               <h3>Las Palmeras de Malabrigo</h3>
               <dl><dt>Ubicación</dt><dd>Puerto Malabrigo, La Libertad</dd><dt>Tipo</dt><dd>Lotes de campo cerca al mar</dd><dt>Disponibilidad</dt><dd>Consultar</dd></dl>
@@ -61,10 +62,16 @@
     </section>
   </main>
   <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand" href="index.html">Condominios Peruanos</a>
-      <p>© <span id="year"></span> Condominios Peruanos.</p>
-      <a href="index.html">Volver al inicio ↑</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html" aria-label="Condominios Peruanos, inicio"><img src="assets/img/logo-condominios.png" alt="Condominios Peruanos" width="155" height="44"></a>
+          <p>Lotes de playa y campo en Puerto Malabrigo, La Libertad.</p>
+        </div>
+        <div><h2>Explorar</h2><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a href="equipo.html">Equipo</a></div>
+        <div><h2>Proyectos</h2><a href="terrenos.html">Terrenos</a><a href="refiere-y-gana.html">Refiere y gana</a></div>
+        <div><h2>Contacto</h2><a href="contactanos.html">Contáctanos</a><p>Santa Teresa de Jesús 177, La Merced</p></div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> Condominios Peruanos.</div>
     </div>
   </footer>
 </body>

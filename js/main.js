@@ -46,3 +46,21 @@ if (form) {
 }
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Filtrar terrenos desde el buscador de Inicio.
+const projectCards = document.querySelectorAll('.project[data-type]');
+if (projectCards.length) {
+  const type = new URLSearchParams(window.location.search).get('tipo');
+  if (type === 'playa' || type === 'campo') {
+    projectCards.forEach(card => { card.hidden = card.dataset.type !== type; });
+    const status = document.querySelector('#filter-status');
+    if (status) {
+      status.hidden = false;
+      status.textContent = 'Mostrando lotes de ' + type + '. ';
+      const reset = document.createElement('a');
+      reset.href = 'terrenos.html';
+      reset.textContent = 'Ver todos los terrenos';
+      status.appendChild(reset);
+    }
+  }
+}
