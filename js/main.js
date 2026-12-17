@@ -304,7 +304,7 @@ if ('IntersectionObserver' in window && CSS.supports('translate', '0 1px')) {
     'main .community-card', 'main .catalog-card', 'main .catalog-next',
     'main .purpose-pair article', 'main .values-strip article', 'main .team-detail',
     'main .journey-steps li', 'main .agenda-feature', 'main .home-video',
-    'main .story-image', 'main .team-map', 'main .project-cover',
+    'main .story-image', 'main .team-map', 'main .studio-signal', 'main .referral-emblem', 'main .project-cover',
     'main .project-detail-info', 'main .home-about .split > div', 'main .cta-panel',
     '.brand-footer-content > *', '.brand-footer-logo', '.brand-footer-meta',
     'main h1', 'main h2', 'main h3'
@@ -313,8 +313,16 @@ if ('IntersectionObserver' in window && CSS.supports('translate', '0 1px')) {
   document.querySelectorAll(revealSelectors).forEach(element => {
     if (element.closest('.home-hero') || element.parentElement.closest('[data-reveal]')) return;
     if (element.matches('h2, h3') && element.closest('.stats, .story-numbers')) return;
-    const direction = element.matches('.story-image, .team-map, .contact-sheet') ? 'right'
+    let direction = element.matches('.story-image, .team-map, .contact-sheet') ? 'right'
       : element.matches('.home-video, .contact-panel, .project-cover') ? 'left' : 'up';
+    // Cada página tiene una entrada propia para sus elementos principales.
+    if (element.matches('.story-title, .team-copy, .studio-copy')) direction = 'left';
+    if (element.matches('.feature-card, .catalog-card')) direction = 'card';
+    if (element.matches('.team-map, .studio-signal')) direction = 'focus';
+    if (element.matches('.referral-emblem')) direction = 'ticket';
+    if (element.matches('.community-card, .purpose-pair article')) {
+      direction = element.parentElement.children[0] === element ? 'left' : 'right';
+    }
     element.dataset.reveal = direction;
     blocks.push(element);
   });
