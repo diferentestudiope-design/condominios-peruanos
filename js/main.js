@@ -75,24 +75,46 @@ if (backToTop) {
   updateBackToTop();
 }
 
-// Reproducir el video mientras está visible y pausarlo al salir de pantalla.
+// Intentar reproducción con sonido al entrar en pantalla.
 const homeVideo = document.querySelector('.home-video');
-if (homeVideo && 'IntersectionObserver' in window) {
+const soundButton = document.querySelector('.video-sound-button');
+if (homeVideo && soundButton && 'IntersectionObserver' in window) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let videoInView = false;
   let pausedByViewer = false;
   let automaticPause = false;
-  homeVideo.muted = true;
+  let playRequest = 0;
+  homeVideo.muted = false;
+
+  function playWithSound() {
+    const request = ++playRequest;
+    homeVideo.muted = false;
+    homeVideo.play().then(() => {
+      if (request === playRequest) soundButton.hidden = true;
+    }).catch(error => {
+      if (request === playRequest && videoInView && error.name === 'NotAllowedError') {
+        soundButton.hidden = false;
+      }
+    });
+  }
 
   function syncVideoPlayback() {
     if (videoInView && !document.hidden && !reducedMotion.matches && !pausedByViewer) {
-      if (homeVideo.paused && !homeVideo.ended) homeVideo.play().catch(() => {});
-    } else if (!homeVideo.paused) {
-      automaticPause = true;
-      homeVideo.pause();
+      if (homeVideo.paused && !homeVideo.ended) playWithSound();
+    } else {
+      ++playRequest;
+      soundButton.hidden = true;
+      if (!homeVideo.paused) {
+        automaticPause = true;
+        homeVideo.pause();
+      }
     }
   }
 
+  soundButton.addEventListener('click', () => {
+    pausedByViewer = false;
+    playWithSound();
+  });
   homeVideo.addEventListener('pause', () => {
     if (automaticPause) {
       automaticPause = false;
@@ -100,7 +122,10 @@ if (homeVideo && 'IntersectionObserver' in window) {
       pausedByViewer = true;
     }
   });
-  homeVideo.addEventListener('play', () => { pausedByViewer = false; });
+  homeVideo.addEventListener('play', () => {
+    pausedByViewer = false;
+    soundButton.hidden = true;
+  });
 
   const videoObserver = new IntersectionObserver(([entry]) => {
     videoInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
