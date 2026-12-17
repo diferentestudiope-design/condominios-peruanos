@@ -34,7 +34,7 @@ if (form) {
     interest.value = requestedInterest;
   }
   const project = params.get('proyecto');
-  if (project && ['La Joya de Malabrigo', 'El Nuevo Oasis', 'Las Palmeras de Malabrigo'].includes(project)) {
+  if (project && ['La Joya de Malabrigo', 'Oasis'].includes(project)) {
     message.value = 'Me interesa recibir información sobre ' + project + '.';
   }
   // Demostración local: no se envía ni almacena información.
@@ -53,6 +53,7 @@ if (projectCards.length) {
   const type = new URLSearchParams(window.location.search).get('tipo');
   if (type === 'playa' || type === 'campo') {
     projectCards.forEach(card => { card.hidden = card.dataset.type !== type; });
+    document.querySelectorAll('.coming-soon').forEach(card => { card.hidden = true; });
     const status = document.querySelector('#filter-status');
     if (status) {
       status.hidden = false;

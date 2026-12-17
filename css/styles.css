@@ -228,7 +228,7 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   border-radius: var(--radius); padding: clamp(26px, 4vw, 48px);
   color: white;
-  background: linear-gradient(90deg, #6b0f1af5, #6b0f1adb 55%, #6b0f1a55), url("../assets/img/puerto-malabrigo.webp") center 45% / cover;
+  background: linear-gradient(90deg, #6b0f1af5, #6b0f1adb 55%, #6b0f1a55), url("../assets/img/areas-verdes.webp") center 45% / cover;
 }
 .cta-panel .eyebrow { color: #ffd9d9; }
 .cta-panel h2 { margin: 0; }
@@ -328,3 +328,13 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .live-indicator circle { animation: none; }
 }
+
+.coming-soon-art {
+  display: grid;
+  place-items: center;
+  min-height: 145px;
+  background: linear-gradient(135deg, #faf6f0, #eddfd3);
+  color: var(--wine);
+}
+.coming-soon-art svg { width: 44px; height: 44px; }
+.feature-card .coming-soon-art { aspect-ratio: 1.8; }
