@@ -524,3 +524,29 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .feature-tag { border-left: 3px solid var(--brand-red); }
 .home-hero, .home-about { background: var(--background); }
 .hero-copy { background: var(--background); }
+
+/* Cifras de trayectoria */
+.stats strong, .story-numbers strong { color: var(--brand-red); }
+.stats strong, .story-numbers strong { position: relative; font-variant-numeric: tabular-nums; }
+.stats strong::before, .story-numbers strong::before {
+  content: ""; display: block; width: 32px; height: 3px; margin-bottom: 10px;
+  background: var(--brand-red); border-radius: 3px; transform-origin: left;
+}
+.count-accessible {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+.stats-ready:not(.stats-revealed) strong { opacity: 0; transform: translateY(12px); }
+.stats-ready strong { transition: opacity .45s ease, transform .45s ease; }
+.stats-ready > div:nth-child(2) strong,
+.stats-ready .container > div:nth-child(2) strong { transition-delay: .1s; }
+.stats-ready > div:nth-child(3) strong,
+.stats-ready .container > div:nth-child(3) strong { transition-delay: .2s; }
+.stats-ready:not(.stats-revealed) strong::before { transform: scaleX(0); }
+.stats-ready strong::before { transition: transform .6s ease .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .stats-ready:not(.stats-revealed) strong { opacity: 1; transform: none; }
+  .stats-ready:not(.stats-revealed) strong::before { transform: none; }
+}
+.stats strong .count-value, .story-numbers strong .count-value { font-size: inherit; color: inherit; }

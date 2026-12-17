@@ -176,3 +176,9 @@
 .referral-emblem > span { background: var(--brand-red); }
 .catalog-card, .contact-sheet { color: var(--text); }
 .story-values { background: var(--background); }
+
+.story-numbers { background: var(--background); color: var(--text); border-block: 1px solid var(--border); }
+.story-numbers .container > div { border-color: var(--border); }
+.story-numbers strong { color: var(--brand-red); }
+.story-numbers span { color: var(--muted); }
+.story-numbers .count-accessible { color: inherit; }

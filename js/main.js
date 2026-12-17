@@ -131,3 +131,47 @@ if (homeVideo && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', syncVideoPlayback);
   reducedMotion.addEventListener('change', syncVideoPlayback);
 }
+
+// Cifras de trayectoria al entrar en pantalla.
+const statGroups = document.querySelectorAll('.stats, .story-numbers');
+if (statGroups.length && 'IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const group = entry.target;
+      group.classList.add('stats-revealed');
+      group.querySelectorAll('strong[data-count]').forEach((number, index) => {
+        const target = Number(number.dataset.count);
+        const visual = number.querySelector('.count-value');
+        const start = performance.now() + index * 100;
+        function tick(now) {
+          const progress = Math.min(1, Math.max(0, (now - start) / 1250));
+          const eased = 1 - Math.pow(1 - progress, 3);
+          visual.textContent = '+' + Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      statObserver.unobserve(group);
+    });
+  }, { threshold: 0.2 });
+  statGroups.forEach(group => {
+    const numbers = group.querySelectorAll('strong');
+    numbers.forEach(number => {
+      const original = number.textContent.trim();
+      if (!/^\+\d+$/.test(original)) return;
+      number.dataset.count = original.slice(1);
+      const visual = document.createElement('span');
+      visual.className = 'count-value';
+      visual.setAttribute('aria-hidden', 'true');
+      visual.textContent = original;
+      const accessible = document.createElement('span');
+      accessible.className = 'count-accessible';
+      accessible.textContent = original;
+      number.replaceChildren(visual, accessible);
+    });
+    group.classList.add('stats-ready');
+    statObserver.observe(group);
+  });
+}
