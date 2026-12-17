@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conoce Contáctanos de Condominios Peruanos, en Puerto Malabrigo, La Libertad.">
+  <title>Contáctanos | Condominios Peruanos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ir al inicio">Condominios Peruanos</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menú</button>
+      <nav id="navigation" class="navigation" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="equipo.html">Equipo</a>
+        <a href="terrenos.html">Terrenos</a>
+        <a href="refiere-y-gana.html">Refiere y gana</a>
+        <a class="button" href="contactanos.html" aria-current="page">Contáctanos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="section" id="contactanos">
+      <div class="container split contact-layout">
+        <div>
+          <h1>Contáctanos</h1>
+          <p>Déjanos tus datos para recibir información sobre los proyectos horizontales o el programa de referidos.</p>
+          <ul class="contact-details">
+            <li><strong>Redes sociales:</strong> Condominios Peruanos en Instagram y Facebook</li>
+
+            <li><strong>Oficina y sala de ventas:</strong> Santa Teresa de Jesús 177, La Merced</li>
+          </ul>
+        </div>
+        <form class="card contact-form" id="contact-form">
+          <label for="name">Nombres y apellidos</label>
+          <input type="text" id="name" name="name" autocomplete="name" required placeholder="Tu nombre">
+          <label for="phone">Celular</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="Tu número">
+          <label for="email">Correo electrónico (opcional)</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="Tu correo">
+          <label for="interest">¿En qué estás interesado?</label>
+          <select id="interest" name="interest" required>
+            <option value="">Selecciona una opción</option>
+            <option>Información de terrenos</option>
+            <option>Programa de referidos</option>
+            <option>Otra consulta</option>
+          </select>
+          <label for="message">Mensaje (opcional)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Cuéntanos cómo podemos ayudarte"></textarea>
+          <button class="button" type="submit">Enviar consulta</button>
+          <p class="form-note">Formulario de prueba: todavía no envía ni almacena información.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">Condominios Peruanos</a>
+      <p>© <span id="year"></span> Condominios Peruanos.</p>
+      <a href="index.html">Volver al inicio ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,39 +1,20 @@
-# Landing page — Proyectos horizontales
+# Condominios Peruanos
 
-Estructura inicial editable para una inmobiliaria de terrenos y proyectos horizontales.
+Web estática en español para los proyectos de playa y campo.
 
-## Abrir en Visual Studio Code
+## Páginas
 
-1. Descomprime el ZIP.
-2. Abre Visual Studio Code.
-3. Selecciona Archivo > Abrir carpeta y elige `landing-proyectos-horizontales`.
-4. Abre `index.html`. Puedes abrirlo directamente en un navegador o utilizar la extensión Live Server si ya está instalada (clic derecho en `index.html` > Open with Live Server).
+- `index.html` — Inicio
+- `nosotros.html` — Empresa, misión, visión y valores
+- `equipo.html` — Equipo
+- `terrenos.html` — Proyectos
+- `refiere-y-gana.html` — Referidos
+- `contactanos.html` — Contacto
 
-No necesitas instalar Node.js, npm ni otras dependencias para esta versión.
+Los estilos compartidos están en `css/styles.css` y la navegación móvil y el formulario en `js/main.js`.
 
-## Estructura
+## Vista local y publicación
 
-```
-landing-proyectos-horizontales/
-├── index.html
-├── css/
-│   └── styles.css
-├── js/
-│   └── main.js
-├── assets/
-│   ├── img/
-│   └── icons/
-└── README.md
-```
+Abre `index.html` en un navegador. GitHub Pages publica los archivos de la rama configurada. Los enlaces relativos funcionan también bajo la ruta del repositorio.
 
-- **index.html**: cabecera, Inicio, Nosotros, Equipo, Terrenos, Refiere y gana, Contáctanos y pie de página.
-- **css/styles.css**: distribución responsive, colores y tipografía provisionales. Las variables principales están en :root.
-- **js/main.js**: menú móvil, selección automática del interés desde los botones y validación básica del formulario de demostración.
-- **assets/img/**: incorpora aquí el logo, renders, imágenes aéreas, planos, equipo y fotos.
-- **assets/icons/**: incorpora aquí los iconos oficiales.
-
-## Próxima etapa
-
-Personalizar logo, paleta, tipografía, textos, imágenes, fichas de terrenos, programa de referidos y datos reales de contacto. Sustituir los espacios de imagen por elementos img con sus rutas relativas y textos alternativos.
-
-El formulario solo valida campos en el navegador. No guarda ni envía datos. Antes de publicar, conectarlo a un servicio de formularios, CRM o canal de contacto autorizado y añadir el aviso de privacidad apropiado. Los datos de proyectos, equipo, empresa y condiciones del programa deben reemplazarse por información aprobada por el cliente.
+El formulario actualmente valida los datos en el navegador y no los envía ni almacena. Para recibir consultas, se necesita conectar un servicio autorizado y añadir el aviso de privacidad correspondiente.

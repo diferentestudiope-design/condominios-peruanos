@@ -15,7 +15,7 @@ menuToggle.addEventListener('click', () => {
 });
 
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', (event) => {
+document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
     closeMenu();
     menuToggle.focus();
@@ -23,26 +23,26 @@ document.addEventListener('keydown', (event) => {
 });
 window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
 
-// Los botones de terrenos y referidos precargan el motivo de la consulta.
-const interest = document.querySelector('#interest');
-const message = document.querySelector('#message');
-let automaticMessage = '';
-document.querySelectorAll('[data-interest]').forEach(link => {
-  link.addEventListener('click', () => {
-    interest.value = link.dataset.interest;
-    if (!message.value || message.value === automaticMessage) {
-      automaticMessage = link.dataset.project ? 'Me interesa recibir información sobre ' + link.dataset.project + '.' : '';
-      message.value = automaticMessage;
-    }
-  });
-});
-
-// Demostración local: no se envía ni almacena información.
+// Recuperar el proyecto o programa elegido al navegar a Contáctanos.
 const form = document.querySelector('#contact-form');
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  document.querySelector('#form-status').textContent =
-    'Consulta validada. El formulario es de prueba y todavía no envía los datos.';
-});
+if (form) {
+  const params = new URLSearchParams(window.location.search);
+  const interest = document.querySelector('#interest');
+  const message = document.querySelector('#message');
+  const requestedInterest = params.get('interes');
+  if (Array.from(interest.options).some(option => option.value === requestedInterest)) {
+    interest.value = requestedInterest;
+  }
+  const project = params.get('proyecto');
+  if (project && ['La Joya de Malabrigo', 'El Nuevo Oasis', 'Las Palmeras de Malabrigo'].includes(project)) {
+    message.value = 'Me interesa recibir información sobre ' + project + '.';
+  }
+  // Demostración local: no se envía ni almacena información.
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    document.querySelector('#form-status').textContent =
+      'Consulta validada. El formulario es de prueba y todavía no envía los datos.';
+  });
+}
 
 document.querySelector('#year').textContent = new Date().getFullYear();
