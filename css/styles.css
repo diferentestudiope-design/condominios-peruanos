@@ -740,3 +740,56 @@ html.curtain-locked, html.curtain-locked body {
     scale: none !important; rotate: none !important;
   }
 }
+
+/* Efectos de interacción */
+.button, .hero-curtain-label, .back-to-top {
+  transition: background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.button:active, .hero-curtain-label:active, .back-to-top:active { transform: scale(.97); }
+.contact-form input, .contact-form select, .contact-form textarea {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  border-color: var(--brand-red); box-shadow: 0 0 0 3px #e3061320;
+}
+.team-detail .detail-plus { transition: transform .25s ease, background-color .25s ease; }
+.team-detail[open] .detail-plus { background: #e3061312; }
+@media (hover: hover) and (pointer: fine) {
+  .feature-card, .catalog-card, .community-card, .purpose-pair article, .values-strip article {
+    transition: box-shadow .25s ease, transform .25s ease, opacity .65s ease var(--reveal-delay, 0ms),
+      translate .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+      scale .85s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+  }
+  .feature-card:hover, .catalog-card:hover, .community-card:hover {
+    transform: translateY(-4px); box-shadow: 0 12px 26px #14141424;
+  }
+  .button:not(.secondary):hover, .hero-curtain-label:hover, .back-to-top:hover {
+    box-shadow: 0 5px 16px #e3061338;
+  }
+  .community-card > img, .story-image img, .project-cover {
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  }
+  .community-card:hover > img, .story-image:hover img { transform: scale(1.035); }
+  .referral-emblem { transition: transform .3s ease, box-shadow .3s ease; }
+  .referral-emblem:hover { transform: rotate(-3deg) translateY(-3px); box-shadow: 14px 18px 0 #14141424; }
+  .brand-footer-social a { transition: background-color .2s ease, transform .2s ease; }
+  .brand-footer-social a:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-signal[data-reveal] > div { position: relative; }
+  .studio-signal[data-reveal] > div::after {
+    content: ""; position: absolute; inset: 0; border: 2px solid var(--brand-red);
+    border-radius: 50%; pointer-events: none; animation: live-ripple 2.8s ease-out infinite;
+  }
+  .studio-signal.reveal-pending > div::after { animation-play-state: paused; }
+  @keyframes live-ripple {
+    0% { transform: scale(1); opacity: .7; }
+    75%, 100% { transform: scale(1.5); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .hero-curtain-label, .back-to-top, .team-detail .detail-plus,
+  .contact-form input, .contact-form select, .contact-form textarea {
+    transition: none !important;
+  }
+}
