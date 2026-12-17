@@ -311,3 +311,20 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   color: var(--wine);
   margin: -8px 0 14px;
 }
+
+.live-indicator { display: inline-flex; align-items: center; color: var(--primary); vertical-align: middle; }
+.live-indicator svg { width: 21px; height: 21px; }
+.live-indicator circle { animation: live-pulse 1.8s ease-in-out infinite; transform-origin: 12px 12px; }
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+.navigation a[href="live.html"] { display: inline-flex; align-items: center; gap: 4px; }
+.live-panel { max-width: 760px; margin-top: 28px; padding: clamp(20px, 4vw, 40px); }
+.live-panel h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+@media (max-width: 900px) {
+  .navigation a[href="live.html"] { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-indicator circle { animation: none; }
+}
