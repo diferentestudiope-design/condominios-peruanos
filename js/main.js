@@ -65,3 +65,12 @@ if (projectCards.length) {
     }
   }
 }
+
+// Acceso para volver al inicio después de desplazarse.
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  const updateBackToTop = () => { backToTop.hidden = window.scrollY < 400; };
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  window.addEventListener('pageshow', updateBackToTop);
+  updateBackToTop();
+}
