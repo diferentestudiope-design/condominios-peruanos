@@ -287,3 +287,27 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   text-decoration-color: #555;
   text-underline-offset: 4px;
 }
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../assets/fonts/inter-tight.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root { --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+.brand-accent {
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--wine);
+  margin: -8px 0 14px;
+}
