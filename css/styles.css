@@ -265,3 +265,12 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+.project-detail .text-link { margin-bottom: 18px; }
+.project-detail h1 { margin-bottom: 10px; }
+.project-cover { width: 100%; height: auto; border-radius: var(--radius); }
+.project-detail-info { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 26px; }
+.project-detail-info p { margin-bottom: 0; }
+@media (max-width: 620px) {
+  .project-detail-info { flex-direction: column; align-items: start; }
+}
