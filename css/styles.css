@@ -275,9 +275,14 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .project-detail-info { flex-direction: column; align-items: start; }
 }
 
-/* Foco visible del selector sin marco. */
+/* El selector mantiene un indicador de teclado sin marco. */
+.search-field select:focus,
 .search-field select:focus-visible {
   outline: none;
+  border: 0;
+  box-shadow: none;
+}
+.search-field select:focus-visible {
   text-decoration: underline;
   text-decoration-color: #555;
   text-underline-offset: 4px;
