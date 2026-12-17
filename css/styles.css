@@ -592,3 +592,22 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .community-track { scroll-behavior: auto; }
 }
+
+/* Portada gráfica de La Joya */
+.hero-cover { display: block; width: 100%; height: auto; }
+.home-hero-content {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr);
+  align-items: center; gap: clamp(20px, 4vw, 64px); padding-block: clamp(24px, 3vw, 44px);
+}
+.home-hero-content .hero-copy { width: auto; padding: 0; background: transparent; }
+.home-hero-content h1 { font-size: clamp(2rem, 3.5vw, 3.6rem); margin-bottom: 10px; }
+.home-hero-content .brand-accent { margin: 0 0 8px; }
+.home-hero-content .hero-description { margin: 0; }
+.home-hero-content .property-search { width: 100%; margin: 0; }
+@media (max-width: 900px) {
+  .home-hero-content { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 620px) {
+  .home-hero-content { padding-block: 22px; }
+  .home-hero-content h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
