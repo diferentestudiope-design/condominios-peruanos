@@ -793,3 +793,63 @@ html.curtain-locked, html.curtain-locked body {
     transition: none !important;
   }
 }
+
+/* Profundidad interactiva */
+.depth-surface {
+  position: relative;
+  transform: var(--depth-base, rotate(0deg)) perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease,
+    opacity .65s ease var(--reveal-delay, 0ms), translate .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    scale .85s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    rotate .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+}
+.depth-surface.depth-active {
+  transition: transform .13s ease-out, box-shadow .25s ease,
+    opacity .65s ease var(--reveal-delay, 0ms), translate .75s ease var(--reveal-delay, 0ms),
+    scale .85s ease var(--reveal-delay, 0ms), rotate .75s ease var(--reveal-delay, 0ms);
+  box-shadow: 0 18px 38px #14141426, 0 4px 14px #e3061314;
+  z-index: 2;
+}
+.depth-shine {
+  position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(ellipse at var(--shine-x, 50%) var(--shine-y, 50%), #ffffff48 0%, #ffffff16 22%, transparent 55%);
+}
+.depth-active > .depth-shine { opacity: .75; }
+.depth-reset { transition: none !important; }
+.referral-emblem.depth-surface { --depth-base: rotate(-5deg); }
+.hero-curtain-overlay .depth-surface { transform: none; }
+.hero-curtain-overlay .depth-shine { display: none; }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .depth-surface { transform: var(--depth-base, none) !important; }
+  .depth-shine { display: none; }
+}
+
+/* Movimiento de las fotografías al recorrer la página */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story-image img, .catalog-image img {
+      animation: photo-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes photo-depth {
+      from { scale: 1.045; translate: 0 -1.5%; }
+      50% { scale: 1.02; translate: 0 0; }
+      to { scale: 1.045; translate: 0 1.5%; }
+    }
+  }
+}
+
+/* Capas de luz para las secciones de marca */
+.contact-panel.depth-surface, .studio-screen.depth-surface {
+  background-image: radial-gradient(ellipse at 95% 5%, #e3061328, transparent 42%);
+}
+.team-map.depth-surface svg { filter: drop-shadow(0 5px 9px #00000020); }
+.journey-steps li.depth-surface { border-radius: 0 0 10px 10px; }
+.depth-surface.depth-active {
+  transform: var(--depth-base, rotate(0deg)) perspective(1100px)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(8px);
+}
+.hero-curtain-overlay .depth-surface.depth-active { transform: none; }
+.brand-footer .depth-surface.depth-active { box-shadow: none; }

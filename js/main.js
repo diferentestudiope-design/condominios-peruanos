@@ -352,3 +352,72 @@ if ('IntersectionObserver' in window && CSS.supports('translate', '0 1px')) {
     });
   }
 }
+
+// Perspectiva y reflejos según la posición del cursor.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const depthMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (finePointer.matches && !depthMotion.matches && CSS.supports('transform', 'perspective(1000px) rotateX(1deg)')) {
+  const depthTargets = document.querySelectorAll([
+    'main .hero-curtain-trigger', 'main .feature-card', 'main .catalog-card',
+    'main .community-card', 'main .purpose-pair article', 'main .values-strip article',
+    'main .team-map', 'main .studio-screen', 'main .referral-emblem',
+    'main .contact-panel', 'main .story-image', 'main .journey-steps li',
+    'main .agenda-feature', 'main .cta-panel', 'main .benefit',
+    '.brand-footer-lead', '.brand-footer-column', '.brand-footer-logo'
+  ].join(','));
+  let activeSurface = null;
+  let frame = 0;
+  let latestPointer = null;
+  function resetDepth(immediate = false) {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (!activeSurface) return;
+    const surface = activeSurface;
+    activeSurface = null;
+    if (immediate) surface.classList.add('depth-reset');
+    surface.classList.remove('depth-active');
+    surface.style.removeProperty('--tilt-x');
+    surface.style.removeProperty('--tilt-y');
+    surface.style.removeProperty('--shine-x');
+    surface.style.removeProperty('--shine-y');
+    if (immediate) {
+      void surface.offsetWidth;
+      surface.classList.remove('depth-reset');
+    }
+  }
+  depthTargets.forEach(surface => {
+    surface.classList.add('depth-surface');
+    const shine = document.createElement('span');
+    shine.className = 'depth-shine';
+    shine.setAttribute('aria-hidden', 'true');
+    surface.prepend(shine);
+    surface.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || depthMotion.matches) return;
+      if (activeSurface !== surface) {
+        resetDepth();
+        activeSurface = surface;
+        surface.classList.add('depth-active');
+      }
+      latestPointer = { x: event.clientX, y: event.clientY };
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (activeSurface !== surface) return;
+        const rect = surface.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (latestPointer.x - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (latestPointer.y - rect.top) / rect.height));
+        const strength = surface.matches('.hero-curtain-trigger, .studio-screen, .brand-footer-lead, .brand-footer-column, .brand-footer-logo') ? 2.5 : 5;
+        surface.style.setProperty('--tilt-x', ((.5 - y) * strength).toFixed(2) + 'deg');
+        surface.style.setProperty('--tilt-y', ((x - .5) * strength * 1.5).toFixed(2) + 'deg');
+        surface.style.setProperty('--shine-x', (x * 100).toFixed(1) + '%');
+        surface.style.setProperty('--shine-y', (y * 100).toFixed(1) + '%');
+      });
+    });
+    surface.addEventListener('pointerleave', () => { if (activeSurface === surface) resetDepth(); });
+    surface.addEventListener('pointerdown', () => { if (activeSurface === surface) resetDepth(true); }, true);
+  });
+  window.addEventListener('scroll', () => resetDepth(), { passive: true });
+  window.addEventListener('blur', () => resetDepth(true));
+  depthMotion.addEventListener('change', () => resetDepth(true));
+  finePointer.addEventListener('change', () => resetDepth(true));
+}
