@@ -517,10 +517,10 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   text-decoration-color: var(--brand-red);
   text-decoration-thickness: 2px;
 }
-.benefits { background: var(--text); color: var(--surface); }
-.benefits .benefit p { color: var(--surface); }
-.benefits .benefit + .benefit { border-color: #faf6f040; }
-.benefits .benefit-icon { color: var(--surface); background: var(--wine); }
-.benefits .benefit-icon .icon { color: var(--surface); }
+.benefits { background: var(--background); color: var(--text); }
+.benefits .benefit p { color: var(--muted); }
+.benefits .benefit-icon { color: var(--wine); background: var(--surface); }
 .feature-tag, .back-to-top { background: var(--wine); }
 .feature-tag { border-left: 3px solid var(--brand-red); }
+.home-hero, .home-about { background: var(--background); }
+.hero-copy { background: var(--background); }
