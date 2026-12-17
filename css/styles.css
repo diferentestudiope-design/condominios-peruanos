@@ -611,3 +611,27 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .home-hero-content { padding-block: 22px; }
   .home-hero-content h1 { font-size: clamp(2rem, 8vw, 3rem); }
 }
+
+/* Cortina de portada */
+.hero-curtain-trigger { display: block; position: relative; }
+.hero-curtain-trigger:focus-visible { outline-offset: -5px; z-index: 1; }
+.hero-curtain-label {
+  position: absolute; right: clamp(16px, 3vw, 48px); bottom: clamp(14px, 2.5vw, 38px);
+  display: inline-flex; align-items: center; gap: 9px; padding: 11px 19px;
+  border-radius: 999px; background: var(--brand-red); color: white; font-weight: 700;
+  box-shadow: 0 4px 18px #14141435; transition: background .2s;
+}
+.hero-curtain-label svg { width: 19px; height: 19px; }
+.hero-curtain-trigger:hover .hero-curtain-label { background: var(--text); }
+.hero-curtain-overlay {
+  position: fixed; z-index: 30; overflow: hidden; pointer-events: none;
+  background: var(--background); will-change: transform;
+}
+.hero-curtain-overlay .hero-curtain-trigger { position: absolute; left: 0; margin: 0; }
+@media (max-width: 620px) {
+  .hero-curtain-label { padding: 7px 12px; font-size: .75rem; gap: 5px; right: 10px; bottom: 10px; }
+  .hero-curtain-label svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-curtain-label { transition: none; }
+}

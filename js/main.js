@@ -207,3 +207,42 @@ if (communityCarousel) {
   dots.forEach((dot, index) => dot.addEventListener('click', () => showStory(index)));
   track.addEventListener('scroll', updateStoryDots, { passive: true });
 }
+
+// Elevar la portada y revelar los terrenos destacados.
+const curtainTrigger = document.querySelector('.hero-curtain-trigger');
+if (curtainTrigger) {
+  curtainTrigger.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(curtainTrigger.getAttribute('href'));
+    if (!target) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !curtainTrigger.animate) return;
+    const rect = curtainTrigger.getBoundingClientRect();
+    const headerBottom = document.querySelector('.header')?.getBoundingClientRect().bottom || 0;
+    const top = Math.max(rect.top, headerBottom, 0);
+    const bottom = Math.min(rect.bottom, window.innerHeight);
+    if (bottom <= top) return;
+    event.preventDefault();
+    const overlay = document.createElement('div');
+    overlay.className = 'hero-curtain-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.inert = true;
+    Object.assign(overlay.style, {
+      top: top + 'px', left: rect.left + 'px',
+      width: rect.width + 'px', height: (bottom - top) + 'px'
+    });
+    const copy = curtainTrigger.cloneNode(true);
+    copy.removeAttribute('href');
+    Object.assign(copy.style, { top: (rect.top - top) + 'px', width: rect.width + 'px', height: rect.height + 'px' });
+    overlay.appendChild(copy);
+    document.body.appendChild(overlay);
+    if (location.hash !== curtainTrigger.hash) history.pushState(null, '', curtainTrigger.hash);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const animation = overlay.animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
+      { duration: 750, easing: 'cubic-bezier(.65, 0, .2, 1)', fill: 'forwards' }
+    );
+    animation.finished.catch(() => {}).finally(() => overlay.remove());
+  });
+}
