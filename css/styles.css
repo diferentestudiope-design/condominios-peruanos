@@ -612,26 +612,50 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .home-hero-content h1 { font-size: clamp(2rem, 8vw, 3rem); }
 }
 
-/* Cortina de portada */
-.hero-curtain-trigger { display: block; position: relative; }
-.hero-curtain-trigger:focus-visible { outline-offset: -5px; z-index: 1; }
-.hero-curtain-label {
-  position: absolute; right: clamp(16px, 3vw, 48px); bottom: clamp(14px, 2.5vw, 38px);
-  display: inline-flex; align-items: center; gap: 9px; padding: 11px 19px;
-  border-radius: 999px; background: var(--brand-red); color: white; font-weight: 700;
-  box-shadow: 0 4px 18px #14141435; transition: background .2s;
+/* Portada de La Joya y cortina */
+.hero-curtain-trigger {
+  display: block; position: relative; overflow: hidden;
+  width: min(calc(100% - clamp(24px, 4vw, 72px)), 1600px, calc((100svh - var(--header-height) - 155px) * 1.77778));
+  margin: clamp(14px, 2vw, 32px) auto 0;
+  border: 1px solid #14141424; border-radius: clamp(14px, 1.5vw, 26px);
+  background: var(--background); box-shadow: 0 10px 32px #14141414;
 }
-.hero-curtain-label svg { width: 19px; height: 19px; }
+.hero-curtain-trigger:focus-visible { outline-offset: 3px; }
+.hero-cover { display: block; width: 100%; height: auto; }
+.hero-cover-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: clamp(12px, 1.5vw, 24px) clamp(16px, 2.2vw, 36px);
+  border-top: 1px solid var(--border);
+}
+.hero-cover-title { display: flex; flex-direction: column; line-height: 1.2; gap: 4px; }
+.hero-cover-title > span { color: var(--muted); font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; }
+.hero-cover-title strong { color: var(--text); font-size: clamp(1.15rem, 2vw, 1.8rem); letter-spacing: -.025em; }
+.hero-curtain-label {
+  display: inline-flex; align-items: center; gap: 9px; flex: none;
+  padding: 11px 19px; border-radius: 999px; background: var(--brand-red); color: white;
+  font-weight: 700; transition: background .2s;
+}
+.hero-curtain-label svg { width: 19px; height: 19px; transition: transform .2s; }
 .hero-curtain-trigger:hover .hero-curtain-label { background: var(--text); }
+.hero-curtain-trigger:hover .hero-curtain-label svg { transform: translateY(3px); }
 .hero-curtain-overlay {
   position: fixed; z-index: 30; overflow: hidden; pointer-events: none;
   background: var(--background); will-change: transform;
 }
-.hero-curtain-overlay .hero-curtain-trigger { position: absolute; left: 0; margin: 0; }
+.hero-curtain-overlay .hero-curtain-trigger {
+  position: absolute; left: 0; margin: 0; max-width: none;
+}
+@media (max-height: 550px) {
+  .hero-curtain-trigger { width: min(calc(100% - 32px), 1200px); }
+}
 @media (max-width: 620px) {
-  .hero-curtain-label { padding: 7px 12px; font-size: .75rem; gap: 5px; right: 10px; bottom: 10px; }
+  .hero-curtain-trigger { width: calc(100% - 24px); margin-top: 12px; }
+  .hero-cover-bar { padding: 12px; gap: 8px; }
+  .hero-cover-title > span { font-size: .65rem; letter-spacing: .07em; }
+  .hero-cover-title strong { font-size: 1rem; }
+  .hero-curtain-label { padding: 8px 10px; font-size: .75rem; gap: 5px; }
   .hero-curtain-label svg { width: 15px; height: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-curtain-label { transition: none; }
+  .hero-curtain-label, .hero-curtain-label svg { transition: none; }
 }
