@@ -292,3 +292,55 @@ if (curtainTrigger) {
     }
   });
 }
+
+// Entradas suaves para los bloques de cada página.
+if ('IntersectionObserver' in window && CSS.supports('translate', '0 1px')) {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealSelectors = [
+    'main .section-top', 'main .community-heading', 'main .purpose-heading',
+    'main .catalog-heading', 'main .team-details-heading', 'main .story-title',
+    'main .team-copy', 'main .studio-copy', 'main .referral-experience-layout > div:first-child',
+    'main .contact-panel', 'main .contact-sheet', 'main .benefit', 'main .feature-card',
+    'main .community-card', 'main .catalog-card', 'main .catalog-next',
+    'main .purpose-pair article', 'main .values-strip article', 'main .team-detail',
+    'main .journey-steps li', 'main .agenda-feature', 'main .home-video',
+    'main .story-image', 'main .team-map', 'main .project-cover',
+    'main .project-detail-info', 'main .home-about .split > div', 'main .cta-panel',
+    '.brand-footer-content > *', '.brand-footer-logo', '.brand-footer-meta',
+    'main h1', 'main h2', 'main h3'
+  ].join(',');
+  const blocks = [];
+  document.querySelectorAll(revealSelectors).forEach(element => {
+    if (element.closest('.home-hero') || element.parentElement.closest('[data-reveal]')) return;
+    if (element.matches('h2, h3') && element.closest('.stats, .story-numbers')) return;
+    const direction = element.matches('.story-image, .team-map, .contact-sheet') ? 'right'
+      : element.matches('.home-video, .contact-panel, .project-cover') ? 'left' : 'up';
+    element.dataset.reveal = direction;
+    blocks.push(element);
+  });
+  const siblingCounts = new WeakMap();
+  blocks.forEach(element => {
+    const parent = element.parentElement;
+    const index = siblingCounts.get(parent) || 0;
+    siblingCounts.set(parent, index + 1);
+    element.style.setProperty('--reveal-delay', Math.min(index, 3) * 65 + 'ms');
+  });
+  if (!motionPreference.matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('reveal-pending');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+    blocks.forEach(element => {
+      element.classList.add('reveal-pending');
+      revealObserver.observe(element);
+    });
+    motionPreference.addEventListener('change', event => {
+      if (!event.matches) return;
+      revealObserver.disconnect();
+      blocks.forEach(element => element.classList.remove('reveal-pending'));
+    });
+  }
+}
