@@ -468,11 +468,11 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   left: 50%;
   width: min(calc(100vw - 120px), 1800px);
   transform: translateX(calc(-50% - 24px));
-  font-size: clamp(.9rem, 1.25vw, 1.25rem);
-  padding: 14px clamp(22px, 3vw, 54px);
+  font-size: clamp(.8rem, 1vw, .95rem);
+  padding: 10px clamp(20px, 2.4vw, 42px);
 }
-.brand-footer-meta .footer-credit { gap: 12px; }
-.footer-credit img { width: clamp(38px, 3.2vw, 52px); }
+.brand-footer-meta .footer-credit { gap: 8px; }
+.footer-credit img { width: clamp(28px, 2.4vw, 38px); }
 .back-to-top {
   position: fixed;
   z-index: 20;
@@ -494,8 +494,8 @@ dd { margin: 0; text-align: right; color: var(--muted); }
     left: auto;
     width: 100%;
     transform: none;
-    font-size: .88rem;
-    padding: 14px;
+    font-size: .8rem;
+    padding: 12px;
   }
   .back-to-top { width: 42px; height: 42px; right: 12px; bottom: 12px; }
 }
