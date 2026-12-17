@@ -620,7 +620,6 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   border: 1px solid #14141424; border-radius: clamp(14px, 1.5vw, 26px);
   background: var(--background); box-shadow: 0 10px 32px #14141414;
 }
-.hero-curtain-trigger:focus-visible { outline-offset: 3px; }
 .hero-cover { display: block; width: 100%; height: auto; }
 .hero-cover-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -636,8 +635,6 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   font-weight: 700; transition: background .2s;
 }
 .hero-curtain-label svg { width: 19px; height: 19px; transition: transform .2s; }
-.hero-curtain-trigger:hover .hero-curtain-label { background: var(--text); }
-.hero-curtain-trigger:hover .hero-curtain-label svg { transform: translateY(3px); }
 .hero-curtain-overlay {
   position: fixed; z-index: 30; overflow: hidden; pointer-events: none;
   background: var(--background); will-change: transform;
@@ -694,3 +691,8 @@ html.curtain-locked, html.curtain-locked body {
   text-align: center; color: var(--text); font-size: clamp(.72rem, 1.1vw, .95rem);
   font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
 }
+.curtain-locked .header-inner { justify-content: center; }
+.curtain-locked .header .navigation, .curtain-locked .header .menu-toggle,
+.curtain-locked .skip-link, .curtain-locked .back-to-top { display: none !important; }
+.hero-curtain-label:hover { background: var(--text); }
+.hero-curtain-label:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 4px; }

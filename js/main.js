@@ -211,13 +211,17 @@ if (communityCarousel) {
 // La portada de Inicio permanece cerrada hasta abrir la cortina.
 const curtainTrigger = document.querySelector('.hero-curtain-trigger');
 if (curtainTrigger) {
-  const target = document.querySelector(curtainTrigger.getAttribute('href'));
+  const curtainButton = curtainTrigger.querySelector('.hero-curtain-label');
+  const target = document.querySelector(curtainButton.getAttribute('href'));
   const root = document.documentElement;
   const hero = curtainTrigger.closest('.home-hero');
   const lockedElements = [
     ...Array.from(document.querySelector('main').children).filter(element => element !== hero),
     hero.querySelector('.home-hero-content'),
-    document.querySelector('.brand-footer')
+    document.querySelector('.brand-footer'),
+    document.querySelector('.header'),
+    document.querySelector('.skip-link'),
+    document.querySelector('.back-to-top')
   ].filter(Boolean);
   let locked = false;
 
@@ -233,14 +237,19 @@ if (curtainTrigger) {
     lockedElements.forEach(element => { element.inert = false; });
   }
 
-  // Los enlaces directos a una sección mantienen su destino.
-  if (!location.hash || location.hash === '#inicio') lockCurtain();
+  function removeSectionHash() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+  removeSectionHash();
+  lockCurtain();
   window.addEventListener('popstate', () => {
-    if (!location.hash || location.hash === '#inicio') lockCurtain();
-    else if (locked) unlockCurtain();
+    if (!location.hash || location.hash === '#inicio' || locked) {
+      removeSectionHash();
+      lockCurtain();
+    }
   });
 
-  curtainTrigger.addEventListener('click', event => {
+  curtainButton.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !target) return;
     event.preventDefault();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -271,7 +280,7 @@ if (curtainTrigger) {
       document.body.appendChild(overlay);
     }
     unlockCurtain();
-    if (location.hash !== curtainTrigger.hash) history.pushState({ curtainOpened: true }, '', curtainTrigger.hash);
+    if (location.hash !== curtainButton.hash) history.pushState({ curtainOpened: true }, '', curtainButton.hash);
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: 'instant', block: 'start' });
     if (overlay) {
