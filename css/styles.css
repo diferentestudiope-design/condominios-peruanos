@@ -451,3 +451,25 @@ dd { margin: 0; text-align: right; color: var(--muted); }
   .brand-footer-logo { width: min(82%, 315px); }
   .brand-footer-meta { flex-direction: column; text-align: center; border-radius: 18px; }
 }
+
+.brand-footer-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.brand-footer-social a,
+.brand-footer-social span {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 1px solid #fffaf5;
+  border-radius: 8px;
+  color: #fffaf5;
+}
+.brand-footer-social svg { width: 20px; height: 20px; }
+.brand-footer-social a:hover { background: var(--wine); }
+.brand-footer-social .social-pending { opacity: .65; }
+.brand-footer-meta { flex-wrap: wrap; }
+.brand-footer-meta .footer-credit { display: inline-flex; align-items: center; gap: 6px; }
+.footer-credit img { width: 37px; height: auto; }
+.footer-credit strong { font-weight: 750; }
+@media (max-width: 570px) {
+  .brand-footer-meta { justify-content: center; }
+}
