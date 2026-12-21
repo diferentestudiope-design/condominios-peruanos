@@ -565,8 +565,25 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 .community-heading h2 { color: var(--brand-red); margin: 0; font-size: clamp(2rem, 4.3vw, 4rem); }
 .community-heading .eyebrow { margin-bottom: 8px; color: var(--text); }
 .community-carousel { max-width: 930px; margin-inline: auto; }
-.community-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
-.community-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: clamp(18px, 2.5vw, 32px); background: var(--surface); }
+.community-track {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 32px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 0 10px;
+}
+.community-track::-webkit-scrollbar { display: none; }
+.community-card {
+  position: relative;
+  flex: 0 0 calc((100% - clamp(16px, 2.5vw, 32px)) / 2);
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(18px, 2.5vw, 32px);
+  background: var(--surface);
+  scroll-snap-align: start;
+}
 .community-card > img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .community-caption {
   position: absolute; bottom: clamp(12px, 2vw, 24px); left: clamp(12px, 2vw, 24px); right: clamp(12px, 2vw, 24px);
@@ -575,22 +592,26 @@ dd { margin: 0; text-align: right; color: var(--muted); }
 }
 .community-caption h3 { color: var(--brand-red); font-size: clamp(1.25rem, 2vw, 1.8rem); margin-bottom: 8px; }
 .community-caption p { color: var(--text); font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.45; margin: 0; }
-.community-controls { display: none; }
-@media (max-width: 700px) {
-  .community-track {
-    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-    scrollbar-width: none; padding: 2px 0; scroll-behavior: smooth;
-  }
-  .community-track::-webkit-scrollbar { display: none; }
-  .community-card { flex: 0 0 100%; scroll-snap-align: start; }
-  .community-controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 18px; }
-  .community-arrow { width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 50%; background: var(--background); color: var(--brand-red); font-size: 1.7rem; line-height: 1; }
-  .community-dots { display: flex; gap: 10px; }
-  .community-dots button { width: 12px; height: 12px; border: 1px solid var(--brand-red); border-radius: 50%; background: transparent; padding: 0; }
-  .community-dots button[aria-current="true"] { background: var(--brand-red); }
+.community-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 18px; }
+.community-controls[hidden] { display: none; }
+.community-arrow {
+  width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 50%;
+  background: var(--background); color: var(--brand-red); font-size: 1.7rem; line-height: 1;
 }
-@media (prefers-reduced-motion: reduce) {
-  .community-track { scroll-behavior: auto; }
+.community-arrow:hover { background: var(--brand-red); color: white; }
+.community-dots { display: flex; gap: 2px; }
+.community-dots button {
+  display: grid; place-items: center; width: 26px; height: 30px;
+  border: 0; border-radius: 6px; background: transparent; padding: 0;
+}
+.community-dots button::after {
+  content: ""; width: 10px; height: 10px; border: 1px solid var(--brand-red); border-radius: 50%;
+}
+.community-dots button[aria-current="true"]::after { background: var(--brand-red); }
+@media (max-width: 700px) {
+  .community-track { gap: 14px; }
+  .community-card { flex-basis: 100%; }
+  .community-controls { gap: 8px; }
 }
 
 /* Portada gráfica de La Joya */
@@ -1274,34 +1295,3 @@ html.curtain-locked .hero-cover-bar::after {
 }
 /* La bienvenida se retira al entrar a Inicio. */
 .welcome-screen[hidden] { display: none !important; }
-
-.community-draft {
-  display: block;
-  color: var(--muted);
-  font-size: .7rem;
-  font-weight: 650;
-  letter-spacing: .035em;
-  margin-bottom: 6px;
-}
-@media (max-width: 700px) {
-  .community-controls { gap: 8px; }
-  .community-dots { gap: 2px; }
-  .community-dots button {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 30px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-  }
-  .community-dots button::after {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border: 1px solid var(--brand-red);
-    border-radius: 50%;
-  }
-  .community-dots button[aria-current="true"] { background: transparent; }
-  .community-dots button[aria-current="true"]::after { background: var(--brand-red); }
-}

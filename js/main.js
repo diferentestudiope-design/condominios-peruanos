@@ -213,36 +213,70 @@ if (statGroups.length && 'IntersectionObserver' in window &&
   });
 }
 
-// Navegación de las historias de comunidad en móvil.
+// Carrusel de historias de comunidad.
 const communityCarousel = document.querySelector('[data-community-carousel]');
 if (communityCarousel) {
   const track = communityCarousel.querySelector('.community-track');
   const cards = Array.from(track.querySelectorAll('.community-card'));
-  const dots = Array.from(communityCarousel.querySelectorAll('[data-community-dot]'));
+  const controls = communityCarousel.querySelector('.community-controls');
+  const dotGroup = communityCarousel.querySelector('.community-dots');
+  const mobile = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function activeStory() {
-    const edge = track.getBoundingClientRect().left;
-    return cards.reduce((best, card, index) =>
-      Math.abs(card.getBoundingClientRect().left - edge) < Math.abs(cards[best].getBoundingClientRect().left - edge) ? index : best, 0);
-  }
-  function showStory(index) {
-    const card = cards[(index + cards.length) % cards.length];
-    track.scrollTo({
-      left: track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left,
-      behavior: reducedMotion.matches ? 'instant' : 'smooth'
-    });
+  let starts = [];
+  let currentPage = 0;
+  let dots = [];
+
+  function pageOffset(index) {
+    return cards[starts[index]].offsetLeft - cards[0].offsetLeft;
   }
   function updateStoryDots() {
-    const selected = activeStory();
+    if (!starts.length) return;
+    currentPage = starts.reduce((best, _, index) =>
+      Math.abs(pageOffset(index) - track.scrollLeft) < Math.abs(pageOffset(best) - track.scrollLeft) ? index : best, 0);
     dots.forEach((dot, index) => {
-      if (index === selected) dot.setAttribute('aria-current', 'true');
+      if (index === currentPage) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
   }
-  communityCarousel.querySelector('[data-community-prev]').addEventListener('click', () => showStory(activeStory() - 1));
-  communityCarousel.querySelector('[data-community-next]').addEventListener('click', () => showStory(activeStory() + 1));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => showStory(index)));
-  track.addEventListener('scroll', updateStoryDots, { passive: true });
+  function showStoryPage(index, instant = false) {
+    const page = (index + starts.length) % starts.length;
+    track.scrollTo({ left: pageOffset(page), behavior: instant || reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  function configureStories() {
+    const previousCard = starts[currentPage] || 0;
+    const perPage = mobile.matches ? 1 : 2;
+    starts = [];
+    for (let index = 0; index < cards.length; index += perPage) {
+      starts.push(Math.min(index, Math.max(0, cards.length - perPage)));
+    }
+    dotGroup.replaceChildren();
+    dots = starts.map((_, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Ir a la página ' + (index + 1));
+      button.setAttribute('aria-controls', track.id);
+      button.addEventListener('click', () => showStoryPage(index));
+      dotGroup.appendChild(button);
+      return button;
+    });
+    const page = starts.reduce((best, start, index) => start <= previousCard ? index : best, 0);
+    showStoryPage(page, true);
+    updateStoryDots();
+    controls.hidden = starts.length < 2;
+  }
+  if (cards.length) {
+    communityCarousel.querySelector('[data-community-prev]').addEventListener('click', () => showStoryPage(currentPage - 1));
+    communityCarousel.querySelector('[data-community-next]').addEventListener('click', () => showStoryPage(currentPage + 1));
+    track.addEventListener('scroll', updateStoryDots, { passive: true });
+    track.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showStoryPage(currentPage + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    mobile.addEventListener('change', configureStories);
+    configureStories();
+  }
 }
 
 // La portada de Inicio permanece cerrada hasta abrir la cortina.
