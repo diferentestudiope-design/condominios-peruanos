@@ -1114,3 +1114,40 @@ html.curtain-locked .hero-curtain-label:hover {
   html.curtain-locked .hero-curtain-label,
   html.curtain-locked .hero-curtain-label svg { animation: none; }
 }
+
+/* Explorar a la izquierda de la franja inferior. */
+html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
+.hero-curtain-overlay .hero-cover {
+  height: min(56.25vw, calc(100dvh - 112px));
+}
+html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
+.hero-curtain-overlay .hero-cover-bar {
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 16px clamp(20px, 6vw, 110px) max(16px, env(safe-area-inset-bottom));
+}
+html.curtain-locked .hero-curtain-label,
+.hero-curtain-overlay .hero-curtain-label {
+  min-width: clamp(210px, 19vw, 320px);
+  min-height: 70px;
+  justify-content: space-between;
+  padding: 10px 12px 10px 28px;
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+}
+html.curtain-locked .hero-curtain-label svg,
+.hero-curtain-overlay .hero-curtain-label svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+@media (max-width: 700px) {
+  html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
+  .hero-curtain-overlay .hero-cover { height: min(56.25vw, calc(100dvh - 96px)); }
+  html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
+  .hero-curtain-overlay .hero-cover-bar {
+    min-height: 96px;
+    padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  }
+  html.curtain-locked .hero-curtain-label,
+  .hero-curtain-overlay .hero-curtain-label { min-height: 60px; }
+}
