@@ -1047,37 +1047,67 @@ html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
 }
 
 
-/* Botón de exploración en la franja inferior de la portada. */
+/* Franja inferior de la portada y botón de exploración. */
+html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
+.hero-curtain-overlay .hero-cover {
+  height: min(56.25vw, calc(100dvh - 96px));
+}
 html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
 .hero-curtain-overlay .hero-cover-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: 16px 20px max(16px, env(safe-area-inset-bottom));
   background: var(--background);
-  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  box-shadow: inset 0 1px 0 #14141414;
 }
 html.curtain-locked .hero-curtain-label,
 .hero-curtain-overlay .hero-curtain-label {
-  gap: 10px;
-  min-height: 50px;
-  padding: 12px 28px;
+  gap: 16px;
+  min-height: 54px;
+  padding: 8px 10px 8px 26px;
+  border: 0;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: 0 5px 14px #e3061330;
+}
+.hero-curtain-label svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #ffffff26;
+}
+html.curtain-locked .hero-curtain-label:hover,
+.hero-curtain-overlay .hero-curtain-label {
+  background: var(--brand-red);
+}
+html.curtain-locked .hero-curtain-label:hover {
+  box-shadow: 0 7px 20px #e3061345;
 }
 @media (prefers-reduced-motion: no-preference) {
   html.curtain-locked .hero-curtain-label {
-    animation: explore-invitation 2.8s ease-in-out infinite;
+    animation: explore-float 3s ease-in-out infinite;
   }
   html.curtain-locked .hero-curtain-label svg {
-    animation: explore-arrow 2.8s ease-in-out infinite;
+    animation: explore-chevron 3s ease-in-out infinite;
   }
   html.curtain-locked .hero-curtain-label:hover,
   html.curtain-locked .hero-curtain-label:focus-visible {
     animation-play-state: paused;
   }
-  @keyframes explore-invitation {
-    0%, 65%, 100% { transform: translateY(0); box-shadow: 0 5px 16px #14141430, 0 0 0 0 #e3061338; }
-    78% { transform: translateY(-4px); box-shadow: 0 9px 20px #14141428, 0 0 0 7px #e3061300; }
+  @keyframes explore-float {
+    0%, 65%, 100% { transform: translateY(0); }
+    78% { transform: translateY(-3px); }
     89% { transform: translateY(0); }
   }
-  @keyframes explore-arrow {
-    0%, 65%, 100% { transform: translateY(0); }
-    80% { transform: translateY(4px); }
+  @keyframes explore-chevron {
+    0%, 60%, 100% { transform: translateY(0); }
+    74% { transform: translateY(3px); }
+    86% { transform: translateY(-1px); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
