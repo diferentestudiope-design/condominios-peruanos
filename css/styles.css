@@ -1357,3 +1357,6 @@ html.curtain-locked .hero-cover-bar::after {
   .inner-cover-pointer { width: 22px; height: 25px; bottom: -9px; }
   .inner-cover .story-video-toggle { width: 32px; height: 32px; top: 8px; right: 8px; }
 }
+
+/* La bienvenida se retira al entrar a Inicio. */
+.welcome-screen[hidden] { display: none !important; }

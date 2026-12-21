@@ -253,8 +253,7 @@ if (curtainTrigger) {
   const root = document.documentElement;
   const hero = curtainTrigger.closest('.home-hero');
   const lockedElements = [
-    ...Array.from(document.querySelector('main').children).filter(element => element !== hero),
-    hero.querySelector('.home-hero-content'),
+    ...Array.from(document.querySelector('main').children),
     document.querySelector('.brand-footer'),
     document.querySelector('.header'),
     document.querySelector('.skip-link'),
@@ -264,12 +263,14 @@ if (curtainTrigger) {
 
   function lockCurtain() {
     locked = true;
+    hero.hidden = false;
     root.classList.add('curtain-locked');
     lockedElements.forEach(element => { element.inert = true; });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function unlockCurtain() {
     locked = false;
+    hero.hidden = true;
     root.classList.remove('curtain-locked');
     lockedElements.forEach(element => { element.inert = false; });
   }
