@@ -256,7 +256,7 @@
   gap: clamp(16px, 2vw, 26px);
   border: 0;
 }
-.story-values .value-card {
+.story-values .values-strip .value-card {
   --card-accent: var(--brand-red);
   position: relative;
   isolation: isolate;
@@ -272,7 +272,7 @@
   background: radial-gradient(ellipse at 100% 0%, #e3061310, transparent 48%), var(--background);
   box-shadow: 0 8px 24px #1414140c;
 }
-.story-values .value-card:first-child {
+.story-values .values-strip .value-card:first-child {
   --card-accent: #fff;
   background: linear-gradient(135deg, #e30613, #b90816);
   border-color: transparent;
@@ -286,13 +286,13 @@
   margin-bottom: 18px;
 }
 .story-values .value-number i { font-style: normal; opacity: .65; font-weight: 500; }
-.story-values .value-card h3 {
+.story-values .values-strip .value-card h3 {
   font-size: clamp(1.5rem, 2.2vw, 2.2rem);
   margin: 0 0 10px;
   letter-spacing: -.045em;
 }
-.story-values .value-card p { margin: 0; line-height: 1.5; }
-.story-values .value-card:first-child p { color: #ffffffdf; }
+.story-values .values-strip .value-card p { margin: 0; line-height: 1.5; }
+.story-values .values-strip .value-card:first-child p { color: #ffffffdf; }
 .story-values .value-art {
   position: absolute;
   right: clamp(14px, 2vw, 30px);
@@ -324,14 +324,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .story-values .value-art::after { animation: value-ring 24s linear infinite; }
   .story-values .value-art .page-icon { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
-  .story-values .value-card:hover .value-art .page-icon { transform: scale(1.15) rotate(-8deg); }
+  .story-values .values-strip .value-card:hover .value-art .page-icon { transform: scale(1.15) rotate(-8deg); }
   @keyframes value-ring { to { transform: rotate(360deg); } }
 }
 @media (max-width: 800px) {
   .story-values .values-strip { grid-template-columns: 1fr; }
-  .story-values .value-card { min-height: 190px; padding-right: 155px; }
+  .story-values .values-strip .value-card { min-height: 190px; padding-right: 155px; }
 }
 @media (max-width: 480px) {
-  .story-values .value-card { min-height: 170px; padding: 20px 108px 20px 20px; border-radius: 18px; }
+  .story-values .values-strip .value-card { min-height: 170px; padding: 20px 108px 20px 20px; border-radius: 18px; }
   .story-values .value-art { width: 80px; right: 14px; }
 }
