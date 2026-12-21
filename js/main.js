@@ -266,17 +266,6 @@ if (curtainTrigger) {
       copy.removeAttribute('href');
       Object.assign(copy.style, { top: (rect.top - Math.max(0, headerBottom)) + 'px', left: rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px' });
       overlay.appendChild(copy);
-      const intro = hero.querySelector('.curtain-intro');
-      if (intro && locked) {
-        const introRect = intro.getBoundingClientRect();
-        const introCopy = intro.cloneNode(true);
-        Object.assign(introCopy.style, {
-          display: 'block', position: 'absolute', margin: '0',
-          top: (introRect.top - Math.max(0, headerBottom)) + 'px',
-          left: introRect.left + 'px', width: introRect.width + 'px'
-        });
-        overlay.appendChild(introCopy);
-      }
       document.body.appendChild(overlay);
     }
     unlockCurtain();

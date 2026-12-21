@@ -853,3 +853,78 @@ html.curtain-locked, html.curtain-locked body {
 }
 .hero-curtain-overlay .depth-surface.depth-active { transform: none; }
 .brand-footer .depth-surface.depth-active { box-shadow: none; }
+
+
+/* Portada a pantalla completa */
+html.curtain-locked .header,
+html.curtain-locked .brand-footer,
+html.curtain-locked main > section:not(.home-hero),
+html.curtain-locked .home-hero-content {
+  display: none !important;
+}
+html.curtain-locked .home-hero {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--background);
+}
+html.curtain-locked .curtain-intro { display: none; }
+html.curtain-locked .hero-curtain-trigger,
+.hero-curtain-overlay .hero-curtain-trigger {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+html.curtain-locked .hero-curtain-trigger.depth-surface {
+  transform: none;
+  box-shadow: none;
+}
+html.curtain-locked .hero-curtain-trigger .depth-shine { display: none; }
+html.curtain-locked .hero-cover,
+.hero-curtain-overlay .hero-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html.curtain-locked .hero-cover-bar,
+.hero-curtain-overlay .hero-cover-bar {
+  position: absolute;
+  inset: auto 0 max(24px, env(safe-area-inset-bottom)) 0;
+  display: flex;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 0;
+}
+html.curtain-locked .hero-cover-title,
+.hero-curtain-overlay .hero-cover-title { display: none; }
+html.curtain-locked .hero-curtain-label,
+.hero-curtain-overlay .hero-curtain-label {
+  min-height: 48px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  box-shadow: 0 5px 18px #14141435;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.curtain-locked .hero-curtain-label {
+    animation: invite-explore 2.4s ease-in-out infinite;
+  }
+  @keyframes invite-explore {
+    0%, 100% { transform: translateY(0); box-shadow: 0 5px 18px #14141435, 0 0 0 0 #e3061340; }
+    50% { transform: translateY(-6px); box-shadow: 0 9px 22px #14141430, 0 0 0 7px #e3061300; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.curtain-locked .hero-curtain-label { animation: none; }
+}
