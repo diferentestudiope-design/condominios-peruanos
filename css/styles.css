@@ -1064,7 +1064,7 @@ html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
 html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
 .hero-curtain-overlay .hero-cover-bar {
   position: absolute;
-  inset: auto auto 18% clamp(20px, 6vw, 110px);
+  inset: auto auto 18% clamp(32px, 10vw, 180px);
   display: flex;
   align-items: center;
   min-height: 0;
@@ -1075,36 +1075,52 @@ html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
 }
 html.curtain-locked .hero-curtain-label,
 .hero-curtain-overlay .hero-curtain-label {
-  min-width: clamp(210px, 18vw, 320px);
+  position: relative;
+  overflow: hidden;
+  min-width: clamp(220px, 17vw, 310px);
   min-height: 68px;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px;
   padding: 10px 12px 10px 28px;
+  border: 1px solid #ffffff4d;
+  border-radius: 100px;
   background: var(--brand-red);
   color: white;
-  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
-  box-shadow: 0 6px 20px #14141440;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: 0 8px 24px #14141440, 0 2px 5px #14141426;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
 html.curtain-locked .hero-curtain-label svg,
 .hero-curtain-overlay .hero-curtain-label svg {
-  width: 42px;
-  height: 42px;
-  padding: 10px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 1px solid #ffffff38;
   border-radius: 50%;
-  background: #ffffff26;
+  background: #ffffff24;
+}
+html.curtain-locked .hero-curtain-label:hover,
+html.curtain-locked .hero-curtain-label:focus-visible {
+  background: #bd0510;
+  box-shadow: 0 10px 28px #14141450, 0 2px 5px #14141426;
 }
 @media (prefers-reduced-motion: no-preference) {
   html.curtain-locked .hero-curtain-label {
-    animation: explore-float 3s ease-in-out infinite;
+    animation: explore-lift 3.6s ease-in-out infinite;
   }
   html.curtain-locked .hero-curtain-label svg {
-    animation: explore-chevron 3s ease-in-out infinite;
+    animation: explore-chevron 3.6s ease-in-out infinite;
   }
   html.curtain-locked .hero-curtain-label:hover,
   html.curtain-locked .hero-curtain-label:focus-visible {
-    animation-play-state: paused;
+    animation: none;
+    transform: translateY(-3px);
   }
-  @keyframes explore-float {
+  html.curtain-locked .hero-curtain-label:active { transform: scale(.97); }
+  @keyframes explore-lift {
     0%, 65%, 100% { transform: translateY(0); }
     78% { transform: translateY(-3px); }
   }
@@ -1115,25 +1131,25 @@ html.curtain-locked .hero-curtain-label svg,
 }
 @media (prefers-reduced-motion: reduce) {
   html.curtain-locked .hero-curtain-label,
-  html.curtain-locked .hero-curtain-label svg { animation: none; }
+  html.curtain-locked .hero-curtain-label svg { animation: none; transition: none; }
 }
 @media (max-width: 700px) {
   html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
   .hero-curtain-overlay .hero-cover-bar {
-    inset: auto auto 6% 4%;
+    inset: auto auto 7% 7%;
   }
   html.curtain-locked .hero-curtain-label,
   .hero-curtain-overlay .hero-curtain-label {
     min-width: 0;
-    min-height: 40px;
-    gap: 8px;
-    padding: 5px 7px 5px 14px;
-    font-size: .8rem;
+    min-height: 42px;
+    gap: 9px;
+    padding: 5px 7px 5px 16px;
+    font-size: .85rem;
   }
   html.curtain-locked .hero-curtain-label svg,
   .hero-curtain-overlay .hero-curtain-label svg {
-    width: 28px;
-    height: 28px;
-    padding: 6px;
+    width: 30px;
+    height: 30px;
+    padding: 7px;
   }
 }
