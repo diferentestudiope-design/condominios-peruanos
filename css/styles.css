@@ -1036,3 +1036,12 @@ html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
   inset: auto;
   padding: 12px 16px max(12px, env(safe-area-inset-bottom));
 }
+
+/* Portada de bienvenida de borde a borde, con toda la imagen visible. */
+html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
+.hero-curtain-overlay .hero-cover {
+  width: 100%;
+  height: min(56.25vw, calc(100dvh - 84px));
+  max-height: none;
+  object-fit: fill;
+}
