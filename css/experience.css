@@ -252,34 +252,86 @@
 
 /* Valores de Condominios Peruanos */
 .story-values .values-strip {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
   border: 0;
 }
-.story-values .values-strip article {
+.story-values .value-card {
+  --card-accent: var(--brand-red);
   position: relative;
-  min-height: 0;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--background);
-  box-shadow: none;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+  padding: clamp(24px, 3vw, 42px);
+  padding-right: clamp(132px, 15vw, 205px);
+  border: 1px solid #e3061330;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 100% 0%, #e3061310, transparent 48%), var(--background);
+  box-shadow: 0 8px 24px #1414140c;
 }
-.story-values .values-strip article > span {
-  font-size: .8rem;
-  color: var(--brand-red);
+.story-values .value-card:first-child {
+  --card-accent: #fff;
+  background: linear-gradient(135deg, #e30613, #b90816);
+  border-color: transparent;
+  color: #fff;
 }
-.story-values .values-strip .page-icon {
-  width: 32px;
-  height: 32px;
-  margin: 16px 0 12px;
-  color: var(--brand-red);
+.story-values .value-number {
+  color: var(--card-accent);
+  font-weight: 750;
+  font-size: .85rem;
+  letter-spacing: .12em;
+  margin-bottom: 18px;
 }
-.story-values .values-strip h3 { margin: 0 0 8px; }
-.story-values .values-strip p { margin: 0; }
-@media (max-width: 900px) {
-  .story-values .values-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-values .value-number i { font-style: normal; opacity: .65; font-weight: 500; }
+.story-values .value-card h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+  margin: 0 0 10px;
+  letter-spacing: -.045em;
+}
+.story-values .value-card p { margin: 0; line-height: 1.5; }
+.story-values .value-card:first-child p { color: #ffffffdf; }
+.story-values .value-art {
+  position: absolute;
+  right: clamp(14px, 2vw, 30px);
+  top: 50%;
+  width: clamp(100px, 11vw, 150px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--card-accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.story-values .value-art::before,
+.story-values .value-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .23;
+}
+.story-values .value-art::after { inset: 11%; border-style: dashed; opacity: .36; }
+.story-values .value-art .page-icon {
+  width: 39%;
+  height: 39%;
+  margin: 0;
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-values .value-art::after { animation: value-ring 24s linear infinite; }
+  .story-values .value-art .page-icon { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+  .story-values .value-card:hover .value-art .page-icon { transform: scale(1.15) rotate(-8deg); }
+  @keyframes value-ring { to { transform: rotate(360deg); } }
+}
+@media (max-width: 800px) {
+  .story-values .values-strip { grid-template-columns: 1fr; }
+  .story-values .value-card { min-height: 190px; padding-right: 155px; }
 }
 @media (max-width: 480px) {
-  .story-values .values-strip { grid-template-columns: 1fr; }
+  .story-values .value-card { min-height: 170px; padding: 20px 108px 20px 20px; border-radius: 18px; }
+  .story-values .value-art { width: 80px; right: 14px; }
 }
