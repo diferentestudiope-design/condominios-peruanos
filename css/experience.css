@@ -269,14 +269,8 @@
   padding-right: clamp(132px, 15vw, 205px);
   border: 1px solid #e3061330;
   border-radius: 24px;
-  background: radial-gradient(ellipse at 100% 0%, #e3061310, transparent 48%), var(--background);
+  background: var(--background);
   box-shadow: 0 8px 24px #1414140c;
-}
-.story-values .values-strip .value-card:first-child {
-  --card-accent: #fff;
-  background: linear-gradient(135deg, #e30613, #b90816);
-  border-color: transparent;
-  color: #fff;
 }
 .story-values .value-number {
   color: var(--card-accent);
@@ -292,7 +286,6 @@
   letter-spacing: -.045em;
 }
 .story-values .values-strip .value-card p { margin: 0; line-height: 1.5; }
-.story-values .values-strip .value-card:first-child p { color: #ffffffdf; }
 .story-values .value-art {
   position: absolute;
   right: clamp(14px, 2vw, 30px);
@@ -334,4 +327,27 @@
 @media (max-width: 480px) {
   .story-values .values-strip .value-card { min-height: 170px; padding: 20px 108px 20px 20px; border-radius: 18px; }
   .story-values .value-art { width: 80px; right: 14px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story-values .values-strip .value-card:hover {
+    --card-accent: #fff;
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: #fff;
+    box-shadow: 0 12px 30px #e3061330;
+  }
+  .story-values .values-strip .value-card:hover p { color: #ffffffed; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .story-values .values-strip .value-card {
+    transition: background-color .28s ease, border-color .28s ease, color .28s ease,
+      box-shadow .28s ease, transform .28s ease, opacity .65s ease var(--reveal-delay, 0ms),
+      translate .75s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+      scale .85s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+  }
+  .story-values .values-strip .value-card:hover { transform: translateY(-4px); }
+  .story-values .value-card p, .story-values .value-number, .story-values .value-art {
+    transition: color .28s ease;
+  }
 }
