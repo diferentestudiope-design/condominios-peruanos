@@ -224,3 +224,28 @@
   .live-reel-stage { padding: 16px; }
   .live-reel-video { width: min(100%, 320px, 40vh); }
 }
+
+.story-image .story-video {
+  display: block;
+  width: 100%;
+  height: clamp(290px, 35vw, 510px);
+  object-fit: cover;
+}
+.story-video-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #14141499;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.story-video-toggle[hidden] { display: none; }
+@media (max-width: 650px) {
+  .story-image .story-video { height: 240px; }
+}

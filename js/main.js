@@ -79,6 +79,43 @@ if (backToTop) {
   updateBackToTop();
 }
 
+// Video aéreo de Nosotros.
+const storyVideo = document.querySelector('.story-video');
+if (storyVideo) {
+  const toggle = storyVideo.parentElement.querySelector('.story-video-toggle');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = false;
+  function updateStoryVideo() {
+    if (userPaused || motion.matches || document.hidden) {
+      storyVideo.pause();
+    } else {
+      storyVideo.muted = true;
+      storyVideo.play().catch(() => {});
+    }
+  }
+  function updateStoryToggle() {
+    toggle.textContent = storyVideo.paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', storyVideo.paused ? 'Reproducir video' : 'Pausar video');
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    if (storyVideo.paused) {
+      userPaused = false;
+      storyVideo.muted = true;
+      storyVideo.play().catch(() => {});
+    } else {
+      userPaused = true;
+      storyVideo.pause();
+    }
+  });
+  storyVideo.addEventListener('play', updateStoryToggle);
+  storyVideo.addEventListener('pause', updateStoryToggle);
+  document.addEventListener('visibilitychange', updateStoryVideo);
+  motion.addEventListener('change', updateStoryVideo);
+  updateStoryToggle();
+  updateStoryVideo();
+}
+
 // Reproducir al entrar en pantalla y pausar al salir.
 const homeVideo = document.querySelector('.home-video');
 if (homeVideo && 'IntersectionObserver' in window) {
