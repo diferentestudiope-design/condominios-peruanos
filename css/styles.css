@@ -1153,3 +1153,68 @@ html.curtain-locked .hero-curtain-label:focus-visible {
     padding: 7px;
   }
 }
+
+/* Indicación visual de clic en la portada. */
+html.curtain-locked .hero-curtain-label { animation: none; }
+html.curtain-locked .hero-curtain-label svg { animation: none; }
+.explore-pointer {
+  position: absolute;
+  z-index: 3;
+  right: 6px;
+  bottom: -15px;
+  width: 32px;
+  height: 36px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #14141455);
+  transform-origin: 4px 3px;
+}
+html.curtain-locked .hero-cover-bar::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #fff;
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.curtain-locked .explore-pointer {
+    animation: explore-pointer-click 4s ease-in-out infinite;
+  }
+  html.curtain-locked .hero-cover-bar::after {
+    animation: explore-click-ring 4s ease-out infinite;
+  }
+  html.curtain-locked .hero-curtain-label svg {
+    animation: explore-click-arrow 4s ease-in-out infinite;
+  }
+  html.curtain-locked .hero-cover-bar:hover .explore-pointer,
+  html.curtain-locked .hero-cover-bar:hover::after,
+  html.curtain-locked .hero-cover-bar:focus-within .explore-pointer,
+  html.curtain-locked .hero-cover-bar:focus-within::after {
+    animation: none;
+    opacity: 0;
+  }
+  @keyframes explore-pointer-click {
+    0%, 8% { opacity: 0; transform: translate(20px, 16px) scale(1); }
+    18% { opacity: 1; transform: translate(20px, 16px) scale(1); }
+    36%, 43% { opacity: 1; transform: translate(-8px, -16px) scale(1); }
+    48% { opacity: 1; transform: translate(-8px, -16px) scale(.86); }
+    55%, 72% { opacity: 1; transform: translate(-8px, -16px) scale(1); }
+    90%, 100% { opacity: 0; transform: translate(12px, 8px) scale(1); }
+  }
+  @keyframes explore-click-ring {
+    0%, 43% { opacity: 0; transform: scale(1); }
+    46% { opacity: .85; transform: scale(1); }
+    70%, 100% { opacity: 0; transform: scale(1.18, 1.45); }
+  }
+  @keyframes explore-click-arrow {
+    0%, 43%, 65%, 100% { transform: translateY(0); }
+    52% { transform: translateY(3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-pointer { display: none; }
+}
+@media (max-width: 700px) {
+  .explore-pointer { width: 23px; height: 26px; right: 0; bottom: -12px; }
+}
