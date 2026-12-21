@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conoce Nosotros de Condominios Peruanos, en Puerto Malabrigo, La Libertad.">
   <title>Nosotros | Condominios Peruanos</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261221-47">
+  <link rel="stylesheet" href="css/styles.css?v=20261221-48">
   <script src="js/main.js?v=20261221-33" defer></script>
   <link rel="stylesheet" href="css/pages.css?v=20261217-4">
   <link rel="stylesheet" href="css/experience.css?v=20261221-13">
@@ -28,7 +28,18 @@
     </div>
   </header>
   <main id="contenido" class="inner-page">
-    <section class="story-hero">
+    <section class="inner-cover" aria-label="Portada">
+      <figure class="inner-cover-media">
+            <video class="story-video" muted loop playsinline preload="metadata" poster="assets/img/nosotros-dron.jpg" width="1920" height="1080" aria-label="Vista aérea de Condominios Peruanos">
+              <source src="assets/video/nosotros-dron.mp4" type="video/mp4">
+            </video>
+            <button class="story-video-toggle" type="button" aria-label="Pausar video" hidden>Ⅱ</button>
+            <figcaption><span>Condominios Peruanos</span><strong>Desde 2021</strong></figcaption>
+      </figure>
+      <a class="inner-cover-link" href="#nosotros">EXPLORAR <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <svg class="inner-cover-pointer" viewBox="0 0 32 36" fill="none" aria-hidden="true" focusable="false"><path d="M4 3 27 21l-11 1-5 10L4 3Z" fill="#fff" stroke="#222" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    </section>
+    <section class="story-hero" id="nosotros" tabindex="-1">
       <div class="container">
         <nav class="page-crumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Nosotros</span></nav>
         <div class="story-layout">
@@ -37,13 +48,7 @@
             <p>Desde 2021 desarrollamos lotes de playa y campo en Puerto Malabrigo, La Libertad.</p>
             <a class="story-jump" href="#valores">Conoce nuestros valores <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
           </div>
-          <figure class="story-image">
-            <video class="story-video" muted loop playsinline preload="metadata" poster="assets/img/nosotros-dron.jpg" width="1920" height="1080" aria-label="Vista aérea de Condominios Peruanos">
-              <source src="assets/video/nosotros-dron.mp4" type="video/mp4">
-            </video>
-            <button class="story-video-toggle" type="button" aria-label="Pausar video" hidden>Ⅱ</button>
-            <figcaption><span>Condominios Peruanos</span><strong>Desde 2021</strong></figcaption>
-          </figure>
+
         </div>
       </div>
     </section>
