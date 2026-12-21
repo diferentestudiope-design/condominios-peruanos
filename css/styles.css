@@ -1295,3 +1295,18 @@ html.curtain-locked .hero-cover-bar::after {
 }
 /* La bienvenida se retira al entrar a Inicio. */
 .welcome-screen[hidden] { display: none !important; }
+
+
+.community-playback {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--background);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.community-playback:hover { border-color: var(--brand-red); color: var(--brand-red); }
+@media (max-width: 700px) {
+  .community-controls { flex-wrap: wrap; }
+}

@@ -222,6 +222,14 @@ if (communityCarousel) {
   const dotGroup = communityCarousel.querySelector('.community-dots');
   const mobile = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playbackButton = communityCarousel.querySelector('[data-community-playback]');
+  const advanceDelay = 3000;
+  let playbackTimer = 0;
+  let playing = !reducedMotion.matches;
+  let inView = !('IntersectionObserver' in window);
+  let hovered = false;
+  let focused = false;
+  let focusOverride = false;
   let starts = [];
   let currentPage = 0;
   let dots = [];
@@ -229,6 +237,15 @@ if (communityCarousel) {
   let targetPage = null;
   const transitionDuration = 260;
 
+  function schedulePlayback() {
+    clearTimeout(playbackTimer);
+    if (!playing || !inView || document.hidden || hovered || (focused && !focusOverride) || starts.length < 2) return;
+    playbackTimer = window.setTimeout(() => moveStory(1), advanceDelay);
+  }
+  function updatePlaybackButton() {
+    playbackButton.textContent = playing ? 'Pausar' : 'Reproducir';
+    playbackButton.setAttribute('aria-label', playing ? 'Pausar avance automático' : 'Reproducir avance automático');
+  }
   function pageOffset(index) {
     return cards[starts[index]].offsetLeft - cards[0].offsetLeft;
   }
@@ -249,12 +266,14 @@ if (communityCarousel) {
   }
   function showStoryPage(index, instant = false) {
     if (!starts.length) return;
+    clearTimeout(playbackTimer);
     stopStoryAnimation();
     const page = (index + starts.length) % starts.length;
     const destination = pageOffset(page);
     if (instant || reducedMotion.matches) {
       track.scrollLeft = destination;
       updateStoryDots();
+      schedulePlayback();
       return;
     }
     const origin = track.scrollLeft;
@@ -271,6 +290,7 @@ if (communityCarousel) {
         track.scrollLeft = destination;
         stopStoryAnimation();
         updateStoryDots();
+        schedulePlayback();
       }
     }
     animationFrame = requestAnimationFrame(advanceStory);
@@ -312,7 +332,54 @@ if (communityCarousel) {
         moveStory(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
+    playbackButton.addEventListener('click', () => {
+      playing = !playing;
+      focusOverride = playing;
+      updatePlaybackButton();
+      schedulePlayback();
+    });
+    communityCarousel.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') {
+        hovered = true;
+        schedulePlayback();
+      }
+    });
+    communityCarousel.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') {
+        hovered = false;
+        schedulePlayback();
+      }
+    });
+    communityCarousel.addEventListener('focusin', () => {
+      focused = true;
+      schedulePlayback();
+    });
+    communityCarousel.addEventListener('focusout', event => {
+      if (!communityCarousel.contains(event.relatedTarget)) {
+        focused = false;
+        focusOverride = false;
+        schedulePlayback();
+      }
+    });
+    track.addEventListener('pointerdown', () => clearTimeout(playbackTimer), { passive: true });
+    track.addEventListener('pointerup', schedulePlayback, { passive: true });
+    track.addEventListener('pointercancel', schedulePlayback, { passive: true });
+    track.addEventListener('scroll', schedulePlayback, { passive: true });
+    document.addEventListener('visibilitychange', schedulePlayback);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) playing = false;
+      updatePlaybackButton();
+      schedulePlayback();
+    });
+    if ('IntersectionObserver' in window) {
+      const playbackObserver = new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        schedulePlayback();
+      }, { threshold: 0.35 });
+      playbackObserver.observe(communityCarousel);
+    }
     mobile.addEventListener('change', configureStories);
+    updatePlaybackButton();
     configureStories();
   }
 }
