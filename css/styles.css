@@ -1310,3 +1310,67 @@ html.curtain-locked .hero-cover-bar::after {
 @media (max-width: 700px) {
   .community-controls { flex-wrap: wrap; }
 }
+
+/* Información de La Joya de Malabrigo */
+.joya-page { --joya-blue: #07548c; --joya-gold: #a7742e; }
+.joya-intro { padding-block: clamp(28px, 5vw, 72px) 30px; }
+.joya-intro .page-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-size: .85rem; color: var(--muted); margin-bottom: 30px;
+}
+.joya-intro .page-crumb a:hover, .joya-back:hover { color: var(--brand-red); }
+.joya-intro > p:not(.eyebrow) { font-size: clamp(1rem, 2vw, 1.3rem); max-width: 680px; }
+.joya-cover { width: 100%; height: auto; border-radius: clamp(12px, 2vw, 24px); }
+.joya-nav {
+  position: sticky; top: var(--header-height); z-index: 5;
+  background: var(--background); border-block: 1px solid var(--border);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.joya-nav .container { display: flex; gap: clamp(20px, 4vw, 48px); overflow-x: auto; }
+.joya-nav a { padding-block: 15px; white-space: nowrap; font-weight: 650; }
+.joya-nav a:hover { color: var(--brand-red); }
+.joya-section { padding-block: clamp(46px, 7vw, 92px); }
+.joya-section h2 { max-width: 800px; }
+.joya-location { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.joya-location figure, .joya-gallery-card { margin: 0; min-width: 0; }
+.joya-location img { width: 100%; height: auto; border-radius: var(--radius); }
+.joya-location figcaption { margin-top: 10px; color: var(--muted); font-size: .85rem; }
+.joya-tinted { background: #f1ebe2; }
+.joya-lead { max-width: 760px; }
+.joya-gallery {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px); margin-top: 28px;
+}
+.joya-gallery-card {
+  overflow: hidden; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--background);
+  transition: box-shadow .25s, transform .25s;
+}
+.joya-gallery-card a { display: block; overflow: hidden; }
+.joya-gallery-card img { width: 100%; height: auto; transition: transform .4s ease; }
+.joya-gallery-card figcaption { padding: 18px 20px; }
+.joya-gallery-card figcaption span {
+  display: block; color: var(--joya-blue); font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .09em; font-weight: 700; margin-bottom: 6px;
+}
+.joya-gallery-card h3 { margin: 0; }
+@media (hover: hover) {
+  .joya-gallery-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #14141418; }
+  .joya-gallery-card:hover img { transform: scale(1.025); }
+}
+.joya-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 26px 0; }
+.joya-docs article { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); border-top: 3px solid var(--joya-gold); }
+.joya-docs p { margin-bottom: 0; }
+.joya-back { display: inline-block; margin: 12px 0 12px 20px; font-weight: 650; }
+.feature-bottom > a:not(.round-link):hover { color: var(--brand-red); }
+@media (max-width: 900px) {
+  .joya-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .joya-location { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .joya-gallery, .joya-docs { grid-template-columns: 1fr; }
+  .joya-back { display: block; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .joya-gallery-card:hover, .joya-gallery-card:hover img { transform: none; }
+}
