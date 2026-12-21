@@ -385,7 +385,7 @@ const depthMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (finePointer.matches && !depthMotion.matches && CSS.supports('transform', 'perspective(1000px) rotateX(1deg)')) {
   const depthTargets = document.querySelectorAll([
     'main .feature-card', 'main .catalog-card',
-    'main .community-card', 'main .purpose-pair article', 'main .values-strip article',
+    'main .community-card', 'main .purpose-pair article',
     'main .team-map', 'main .studio-screen', 'main .referral-emblem',
     'main .contact-panel', 'main .story-image', 'main .journey-steps li',
     'main .agenda-feature', 'main .cta-panel', 'main .benefit',
