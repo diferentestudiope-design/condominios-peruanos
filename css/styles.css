@@ -1218,3 +1218,35 @@ html.curtain-locked .hero-cover-bar::after {
 @media (max-width: 700px) {
   .explore-pointer { width: 23px; height: 26px; right: 0; bottom: -12px; }
 }
+
+
+/* Video y presentación de Conócenos en formato vertical. */
+.home-about .split {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(30px, 4vw, 56px);
+}
+.home-about .home-video {
+  width: min(100%, 1120px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: clamp(14px, 2vw, 26px);
+}
+.home-about-copy {
+  width: min(100%, 820px);
+  text-align: center;
+}
+.home-about-copy > p:not(.eyebrow) {
+  max-width: 660px;
+  margin-inline: auto;
+}
+.home-about-copy .stats {
+  justify-content: center;
+  margin: clamp(24px, 3vw, 40px) 0;
+}
+.home-about-copy .text-link { justify-content: center; }
+@media (max-width: 620px) {
+  .home-about-copy .stats { gap: 16px 10px; }
+  .home-about-copy .stats div { padding-right: 10px; }
+}
