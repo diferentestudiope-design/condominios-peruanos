@@ -225,6 +225,9 @@ if (communityCarousel) {
   let starts = [];
   let currentPage = 0;
   let dots = [];
+  let animationFrame = 0;
+  let targetPage = null;
+  const transitionDuration = 260;
 
   function pageOffset(index) {
     return cards[starts[index]].offsetLeft - cards[0].offsetLeft;
@@ -238,9 +241,42 @@ if (communityCarousel) {
       else dot.removeAttribute('aria-current');
     });
   }
+  function stopStoryAnimation() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    targetPage = null;
+    track.style.scrollSnapType = '';
+  }
   function showStoryPage(index, instant = false) {
+    if (!starts.length) return;
+    stopStoryAnimation();
     const page = (index + starts.length) % starts.length;
-    track.scrollTo({ left: pageOffset(page), behavior: instant || reducedMotion.matches ? 'instant' : 'smooth' });
+    const destination = pageOffset(page);
+    if (instant || reducedMotion.matches) {
+      track.scrollLeft = destination;
+      updateStoryDots();
+      return;
+    }
+    const origin = track.scrollLeft;
+    const started = performance.now();
+    targetPage = page;
+    track.style.scrollSnapType = 'none';
+    function advanceStory(now) {
+      const progress = Math.min((now - started) / transitionDuration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      track.scrollLeft = origin + (destination - origin) * eased;
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(advanceStory);
+      } else {
+        track.scrollLeft = destination;
+        stopStoryAnimation();
+        updateStoryDots();
+      }
+    }
+    animationFrame = requestAnimationFrame(advanceStory);
+  }
+  function moveStory(direction) {
+    showStoryPage((targetPage ?? currentPage) + direction);
   }
   function configureStories() {
     const previousCard = starts[currentPage] || 0;
@@ -265,13 +301,15 @@ if (communityCarousel) {
     controls.hidden = starts.length < 2;
   }
   if (cards.length) {
-    communityCarousel.querySelector('[data-community-prev]').addEventListener('click', () => showStoryPage(currentPage - 1));
-    communityCarousel.querySelector('[data-community-next]').addEventListener('click', () => showStoryPage(currentPage + 1));
+    communityCarousel.querySelector('[data-community-prev]').addEventListener('click', () => moveStory(-1));
+    communityCarousel.querySelector('[data-community-next]').addEventListener('click', () => moveStory(1));
     track.addEventListener('scroll', updateStoryDots, { passive: true });
+    track.addEventListener('pointerdown', stopStoryAnimation, { passive: true });
+    track.addEventListener('wheel', stopStoryAnimation, { passive: true });
     track.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        showStoryPage(currentPage + (event.key === 'ArrowRight' ? 1 : -1));
+        moveStory(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
     mobile.addEventListener('change', configureStories);
