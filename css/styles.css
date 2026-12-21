@@ -1045,3 +1045,42 @@ html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover,
   max-height: none;
   object-fit: fill;
 }
+
+
+/* Botón de exploración en la franja inferior de la portada. */
+html.curtain-locked .home-hero > .hero-curtain-trigger .hero-cover-bar,
+.hero-curtain-overlay .hero-cover-bar {
+  background: var(--background);
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+}
+html.curtain-locked .hero-curtain-label,
+.hero-curtain-overlay .hero-curtain-label {
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.curtain-locked .hero-curtain-label {
+    animation: explore-invitation 2.8s ease-in-out infinite;
+  }
+  html.curtain-locked .hero-curtain-label svg {
+    animation: explore-arrow 2.8s ease-in-out infinite;
+  }
+  html.curtain-locked .hero-curtain-label:hover,
+  html.curtain-locked .hero-curtain-label:focus-visible {
+    animation-play-state: paused;
+  }
+  @keyframes explore-invitation {
+    0%, 65%, 100% { transform: translateY(0); box-shadow: 0 5px 16px #14141430, 0 0 0 0 #e3061338; }
+    78% { transform: translateY(-4px); box-shadow: 0 9px 20px #14141428, 0 0 0 7px #e3061300; }
+    89% { transform: translateY(0); }
+  }
+  @keyframes explore-arrow {
+    0%, 65%, 100% { transform: translateY(0); }
+    80% { transform: translateY(4px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.curtain-locked .hero-curtain-label,
+  html.curtain-locked .hero-curtain-label svg { animation: none; }
+}
