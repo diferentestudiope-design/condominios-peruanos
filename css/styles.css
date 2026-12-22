@@ -1387,3 +1387,34 @@ html.curtain-locked .hero-cover-bar::after {
 .visit-booking-card .button { display: inline-flex; margin-top: 10px; }
 .visit-help { font-size: .9rem; margin: 20px 0 0; }
 .visit-help a { color: var(--brand-red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Acceso flotante a WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  z-index: 20;
+  right: 18px;
+  bottom: calc(18px + 48px + 12px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #128c50;
+  color: #fff;
+  box-shadow: 0 4px 16px #14141430;
+  transition: background .2s ease, transform .2s ease;
+}
+.whatsapp-float svg { width: 27px; height: 27px; }
+.whatsapp-float:hover { background: #087541; transform: translateY(-2px); }
+.whatsapp-float:focus-visible { outline: 3px solid #128c50; outline-offset: 3px; }
+.curtain-locked .whatsapp-float { display: none !important; }
+@media (min-width: 571px) {
+  .whatsapp-float { bottom: calc(clamp(32px, 4.1vw, 64px) + 48px + 12px); }
+}
+@media (max-width: 570px) {
+  .whatsapp-float { right: 12px; bottom: 66px; width: 42px; height: 42px; }
+  .whatsapp-float svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+}
