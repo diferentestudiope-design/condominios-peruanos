@@ -72,16 +72,5 @@
   .oasis-button:hover, .oasis-cards article:hover { transform: none; }
 }
 
-/* El logotipo se presenta a una tinta en rojo corporativo. */
-.oasis-mark-logo {
-  display: block;
-  width: min(100%, 350px);
-  aspect-ratio: 350 / 150;
-  position: relative;
-  z-index: 1;
-  background-color: var(--o-accent);
-  -webkit-mask: url("../assets/img/logo-oasis.png") center / contain no-repeat;
-  mask: url("../assets/img/logo-oasis.png") center / contain no-repeat;
-}
 .oasis-wave path:first-child { fill: var(--o-tint); }
 .oasis-wave path:last-child { fill: var(--o-accent); }
