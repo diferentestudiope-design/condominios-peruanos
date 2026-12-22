@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conoce Contáctanos de Condominios Peruanos, en Puerto Malabrigo, La Libertad.">
-  <title>Contáctanos | Condominios Peruanos</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261221-47">
+  <meta name="description" content="Registra una visita a los proyectos de Condominios Peruanos.">
+  <title>Registrar visita | Condominios Peruanos</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261221-56">
   <script src="js/main.js?v=20261221-30" defer></script>
+  <script src="js/visit-config.js" defer></script>
   <link rel="stylesheet" href="css/pages.css?v=20261217-4">
   <link rel="stylesheet" href="css/experience.css?v=20261217-6">
 </head>
@@ -23,38 +24,34 @@
         <a href="terrenos.html">Terrenos</a>
         <a href="live.html"><span class="live-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></span> Live</a>
         <a href="refiere-y-gana.html">Refiere y gana</a>
-        <a class="button" href="contactanos.html" aria-current="page">Contáctanos</a>
+        <a class="button" href="contactanos.html" aria-current="page">Registrar visita</a>
       </nav>
     </div>
   </header>
   <main id="contenido" class="inner-page">
     <section class="contact-experience" id="contactanos">
       <div class="container">
-        <nav class="page-crumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Contáctanos</span></nav>
+        <nav class="page-crumb" aria-label="Ruta de navegación"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Registrar visita</span></nav>
         <div class="contact-experience-layout">
           <aside class="contact-panel">
-            <div><p class="eyebrow">Conversemos</p><h1>Contáctanos.</h1>
-              <p>Cuéntanos qué proyecto te interesa. Nuestro equipo te orientará sobre los siguientes pasos.</p>
+            <div><p class="eyebrow">Agenda de visitas</p><h1>Conoce el proyecto.</h1>
+              <p>Elige una fecha para visitar la sala de ventas o conocer un proyecto con nuestro equipo.</p>
             </div>
             <div class="contact-panel-details">
               <div><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><h2>Oficina y sala de ventas</h2><p>Santa Teresa de Jesús 177, La Merced, Trujillo.</p></div></div>
               <div><svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M15 3.1a4 4 0 0 1 0 7.8"/><circle cx="10" cy="7" r="4"/></svg><div><h2>Redes sociales</h2><p><a href="https://www.instagram.com/peruanos_inmobiliaria/" target="_blank" rel="noopener noreferrer">Instagram ↗</a> · <a href="https://www.facebook.com/Peruanos.Inmobiliaria" target="_blank" rel="noopener noreferrer">Facebook ↗</a> · <a href="https://www.linkedin.com/company/144270416/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p></div></div>
             </div>
           </aside>
-          <form class="contact-sheet contact-form" id="contact-form">
-            <p class="eyebrow">Tu consulta</p><h2>Hablemos de tu terreno</h2>
-            <div class="contact-fields">
-              <div><label for="name">Nombres y apellidos</label><input type="text" id="name" name="name" autocomplete="name" required placeholder="Tu nombre"></div>
-              <div><label for="phone">Celular</label><input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="Tu número"></div>
+          <section class="visit-booking" id="contact-form" aria-label="Registro de visitas">
+            <div class="visit-booking-card">
+              <p class="eyebrow">Reserva tu horario</p>
+              <h2>Agenda tu visita</h2>
+              <p>Abre la agenda, inicia sesión con Google e ingresa el código de invitación que te entregue nuestro equipo.</p>
+              <a class="button" id="visit-link" href="https://script.google.com/macros/s/AKfycbzDyUTVkgLtLiGpVkonYattxYNRWYdFhDUHVCCdc5AWQ5Aggyb_aZjlpOAq2GEwVyNK/exec" target="_blank" rel="noopener noreferrer">Abrir agenda de visitas ↗</a>
+              <p class="visit-help">¿Necesitas un código? <a href="https://wa.me/51960842343?text=Hola%2C%20quisiera%20un%20c%C3%B3digo%20para%20registrar%20una%20visita." target="_blank" rel="noopener noreferrer">Solicítalo por WhatsApp ↗</a></p>
             </div>
-            <label for="email">Correo electrónico (opcional)</label><input type="email" id="email" name="email" autocomplete="email" placeholder="Tu correo">
-            <label for="interest">¿En qué estás interesado?</label>
-            <select id="interest" name="interest" required><option value="">Selecciona una opción</option><option>Información de terrenos</option><option>Programa de referidos</option><option>Otra consulta</option></select>
-            <label for="message">Mensaje (opcional)</label><textarea id="message" name="message" rows="3" placeholder="Cuéntanos cómo podemos ayudarte"></textarea>
-            <button class="button" type="submit">Enviar consulta <svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-            <p class="form-note">Formulario de prueba: todavía no envía ni almacena información.</p>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+
+          </section>
         </div>
       </div>
     </section>
@@ -64,7 +61,7 @@
       <div class="brand-footer-content">
         <section class="brand-footer-lead">
           <h2 id="footer-title">¿Tienes preguntas?</h2>
-          <p>Visítanos en Santa Teresa de Jesús 177, La Merced, Trujillo, o completa el <a href="contactanos.html#contact-form">formulario de contacto</a>.</p>
+          <p>Visítanos en Santa Teresa de Jesús 177, La Merced, Trujillo, o completa el <a href="contactanos.html#contact-form">registro de visitas</a>.</p>
           <div class="brand-footer-social" aria-label="Redes sociales"><a href="https://www.facebook.com/Peruanos.Inmobiliaria" target="_blank" rel="noopener noreferrer" aria-label="Facebook (abre en otra pestaña)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.5 1.6-1.5h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2V10H8v3h2.7v8z"/></svg></a><a href="https://www.instagram.com/peruanos_inmobiliaria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre en otra pestaña)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.8" r="1"/></svg></a><a href="https://www.linkedin.com/company/144270416/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre en otra pestaña)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9h3.3v11H4.5zm1.6-5A1.9 1.9 0 1 1 6.1 7.8 1.9 1.9 0 0 1 6.1 4zm4.4 5h3.2v1.5h.1a3.5 3.5 0 0 1 3.1-1.7c3.4 0 4 2.2 4 5V20h-3.4v-5.5c0-1.8 0-2.9-1.8-2.9-2 0-2.4 1.4-2.4 2.8V20h-3.2z"/></svg></a><span class="social-pending" role="img" aria-label="TikTok, enlace pendiente" title="TikTok: enlace pendiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V16a5 5 0 1 1-5-5h.9v3H12a2 2 0 1 0 2 2z"/></svg></span></div>
         </section>
         <nav class="brand-footer-column" aria-label="Empresa">
@@ -84,7 +81,7 @@
           <a href="terrenos.html">Terrenos</a>
           <a href="live.html">Live</a>
           <a href="refiere-y-gana.html">Refiere y gana</a>
-          <a href="contactanos.html">Contáctanos</a>
+          <a href="contactanos.html">Registrar visita</a>
         </nav>
       </div>
       <a class="brand-footer-logo" href="index.html" aria-label="Condominios Peruanos, inicio">

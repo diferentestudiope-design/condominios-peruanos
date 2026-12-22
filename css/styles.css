@@ -1374,3 +1374,16 @@ html.curtain-locked .hero-cover-bar::after {
 @media (prefers-reduced-motion: reduce) {
   .joya-gallery-card:hover, .joya-gallery-card:hover img { transform: none; }
 }
+
+/* Agenda de visitas */
+.visit-booking { min-width: 0; }
+.visit-booking-card {
+  background: #fffdf9; border: 1px solid var(--border);
+  border-radius: 22px; padding: clamp(24px, 4vw, 48px);
+  box-shadow: 0 12px 32px #24170d0b;
+}
+.visit-booking-card h2 { margin: 0 0 12px; }
+.visit-booking-card > p:not(.eyebrow) { max-width: 48ch; }
+.visit-booking-card .button { display: inline-flex; margin-top: 10px; }
+.visit-help { font-size: .9rem; margin: 20px 0 0; }
+.visit-help a { color: var(--brand-red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
