@@ -70,15 +70,6 @@ if (projectCards.length) {
   }
 }
 
-// Acceso para volver al inicio después de desplazarse.
-const backToTop = document.querySelector('.back-to-top');
-if (backToTop) {
-  const updateBackToTop = () => { backToTop.hidden = window.scrollY < 400; };
-  window.addEventListener('scroll', updateBackToTop, { passive: true });
-  window.addEventListener('pageshow', updateBackToTop);
-  updateBackToTop();
-}
-
 // Video aéreo de Nosotros.
 const storyVideo = document.querySelector('.story-video');
 if (storyVideo) {
@@ -396,7 +387,8 @@ if (curtainTrigger) {
     document.querySelector('.brand-footer'),
     document.querySelector('.header'),
     document.querySelector('.skip-link'),
-    document.querySelector('.back-to-top')
+    document.querySelector('.back-to-top'),
+    document.querySelector('.whatsapp-float')
   ].filter(Boolean);
   let locked = false;
 
