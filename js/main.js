@@ -213,14 +213,10 @@ if (communityCarousel) {
   const dotGroup = communityCarousel.querySelector('.community-dots');
   const mobile = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const playbackButton = communityCarousel.querySelector('[data-community-playback]');
   const advanceDelay = 3000;
   let playbackTimer = 0;
-  let playing = !reducedMotion.matches;
   let inView = !('IntersectionObserver' in window);
-  let hovered = false;
   let focused = false;
-  let focusOverride = false;
   let starts = [];
   let currentPage = 0;
   let dots = [];
@@ -230,12 +226,8 @@ if (communityCarousel) {
 
   function schedulePlayback() {
     clearTimeout(playbackTimer);
-    if (!playing || !inView || document.hidden || hovered || (focused && !focusOverride) || starts.length < 2) return;
+    if (reducedMotion.matches || !inView || document.hidden || focused || starts.length < 2) return;
     playbackTimer = window.setTimeout(() => moveStory(1), advanceDelay);
-  }
-  function updatePlaybackButton() {
-    playbackButton.textContent = playing ? 'Pausar' : 'Reproducir';
-    playbackButton.setAttribute('aria-label', playing ? 'Pausar avance automático' : 'Reproducir avance automático');
   }
   function pageOffset(index) {
     return cards[starts[index]].offsetLeft - cards[0].offsetLeft;
@@ -291,7 +283,7 @@ if (communityCarousel) {
   }
   function configureStories() {
     const previousCard = starts[currentPage] || 0;
-    const perPage = mobile.matches ? 1 : 2;
+    const perPage = mobile.matches ? 1 : 3;
     starts = [];
     for (let index = 0; index < cards.length; index += perPage) {
       starts.push(Math.min(index, Math.max(0, cards.length - perPage)));
@@ -323,24 +315,6 @@ if (communityCarousel) {
         moveStory(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    playbackButton.addEventListener('click', () => {
-      playing = !playing;
-      focusOverride = playing;
-      updatePlaybackButton();
-      schedulePlayback();
-    });
-    communityCarousel.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') {
-        hovered = true;
-        schedulePlayback();
-      }
-    });
-    communityCarousel.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') {
-        hovered = false;
-        schedulePlayback();
-      }
-    });
     communityCarousel.addEventListener('focusin', () => {
       focused = true;
       schedulePlayback();
@@ -348,7 +322,6 @@ if (communityCarousel) {
     communityCarousel.addEventListener('focusout', event => {
       if (!communityCarousel.contains(event.relatedTarget)) {
         focused = false;
-        focusOverride = false;
         schedulePlayback();
       }
     });
@@ -358,8 +331,6 @@ if (communityCarousel) {
     track.addEventListener('scroll', schedulePlayback, { passive: true });
     document.addEventListener('visibilitychange', schedulePlayback);
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) playing = false;
-      updatePlaybackButton();
       schedulePlayback();
     });
     if ('IntersectionObserver' in window) {
@@ -370,7 +341,6 @@ if (communityCarousel) {
       playbackObserver.observe(communityCarousel);
     }
     mobile.addEventListener('change', configureStories);
-    updatePlaybackButton();
     configureStories();
   }
 }
