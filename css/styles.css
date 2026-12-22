@@ -1429,3 +1429,26 @@ html.curtain-locked .hero-cover-bar::after {
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-float { transition: none; }
 }
+
+/* Logotipos sobre las portadas de proyectos */
+.feature-image img.project-image-logo,
+.catalog-image img.project-image-logo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: clamp(100px, 12vw, 170px);
+  height: clamp(46px, 5vw, 66px);
+  padding: 8px 12px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #1414141a;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #14141426;
+  z-index: 1;
+}
+.feature-image:hover img.project-image-logo,
+.catalog-image:hover img.project-image-logo { transform: none; }
+@media (max-width: 570px) {
+  .feature-image img.project-image-logo,
+  .catalog-image img.project-image-logo { right: 10px; bottom: 10px; }
+}
